@@ -1,0 +1,4 @@
+// The XZ grid has x and z in [-1, 1]. The center rises to 0.25.
+float x = @P.x;
+float z = @P.z;
+@P.y = 0.25 * (1.0 - x * x) * (1.0 - z * z);
