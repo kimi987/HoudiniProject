@@ -6,18 +6,30 @@ from pathlib import Path
 
 import hou
 
+from create_sop_network import add_wrangle
 from houdini_common import HIP_SUFFIXES, format_json, new_output, run_cli, save_hip, set_sop_output
 from inspect_geometry import geometry_report
-from rock_geometry import RockSettings, build_rock_geometry
+from rock_geometry import VEX_DIR, RockSettings, build_rock_geometry
+
+
+def assign_stone_material(container: hou.ObjNode) -> None:
+    material = hou.node("/mat").createNode("principledshader::2.0", "weathered_stone", exact_type_name=True)
+    material.parmTuple("basecolor").set((1.0, 1.0, 1.0))
+    material.parm("basecolor_usePointColor").set(1)
+    material.parm("rough").set(0.84)
+    material.parm("metallic").set(0.0)
+    container.parm("shop_materialpath").set(material.path())
 
 
 def build_rock_scene(settings: RockSettings) -> hou.SopNode:
     hou.hipFile.clear(suppress_save_prompt=True)
     container = hou.node("/obj").createNode("geo", "procedural_rock", run_init_scripts=False)
     source = build_rock_geometry(container, settings)
+    color = add_wrangle(source, "mineral_bedding_and_patina", VEX_DIR / "stone_color.vex", "point")
+    assign_stone_material(container)
 
     output = container.createNode("null", "OUT_ROCK", exact_type_name=True)
-    output.setInput(0, source)
+    output.setInput(0, color)
     set_sop_output(output)
     output.setCurrent(True, clear_all_selected=True)
     container.layoutChildren()

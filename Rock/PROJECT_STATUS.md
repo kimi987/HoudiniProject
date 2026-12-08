@@ -48,7 +48,7 @@
 | R1 | 目标运行时与节点契约 | COMPLETED | 20.5.487 实测原生网格、属性、相机、布光所需参数 | [验收证据](checkpoints/rock/evidence/phase-01.json) |
 | R2 | 岩石几何 | COMPLETED | 独立 VEX 在闭合三角基底上生成落地的多面体 | [验收证据](checkpoints/rock/evidence/phase-02.json) |
 | R3 | 可编辑参数和生成器 | COMPLETED | 种子、尺度、比例、主岩面数、风化有实际作用，独立 CLI 可生成新 HIP | [验收证据](checkpoints/rock/evidence/phase-03.json) |
-| R4 | 层理和材质 | NOT_STARTED | 点法线、岩色及粗糙度属性可读且变化，绑定内置材质 | 待更新 |
+| R4 | 层理和材质 | COMPLETED | 验证顶点法线、变化的层理颜色及内置哑光岩石材质 | [验收证据](checkpoints/rock/evidence/phase-04.json) |
 | R5 | 摄影场景和预览 | NOT_STARTED | 内置相机、地面、灯光及 Karma CPU 完成实渲 | 待更新 |
 | R6 | 独立审核与多种子回归 | NOT_STARTED | 验证重算、变化、闭合拓扑、有限数值与参数边界 | 待更新 |
 | R7 | 文件保护与恢复 | NOT_STARTED | 独立重开与只读渲染成功，已有 HIP 路径拒绝覆盖 | 待更新 |

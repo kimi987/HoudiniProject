@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "point_color_ranges": [
+    [
+      0.06799716502428055,
+      0.35864371061325073
+    ],
+    [
+      0.0641116052865982,
+      0.2689896523952484
+    ],
+    [
+      0.05893087387084961,
+      0.17406131327152252
+    ]
+  ],
+  "material": "/mat/weathered_stone",
+  "roughness": 0.84,
+  "color_samples": 15126,
+  "has_vertex_normals": true
+}

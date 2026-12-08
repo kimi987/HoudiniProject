@@ -1,0 +1,20 @@
+// Sample in unscaled rock space so a change in scene size leaves the bedding intact.
+int seed = detail(0, "rock_seed");
+vector phase = rand(set(seed, 97, 19));
+vector position = v@rest;
+vector sample_pos = position + phase * 6.0;
+float grain = float(noise(sample_pos * 30.0));
+float mottling = float(noise(sample_pos * 3.5));
+float warp = float(noise(sample_pos * 4.0)) - 0.5;
+float bedding = dot(position, set(-0.24, 0.92, 0.22)) + 0.13 * warp;
+float layer = float(noise(set(10.0 * bedding + phase.x * 6.0, 3.7, 1.4)));
+float oxidation = smooth(0.37, 0.72, 0.64 * mottling + 0.36 * layer);
+
+vector dark_stone = set(0.105, 0.099, 0.091);
+vector weathered_stone = set(0.34, 0.255, 0.165);
+vector stone = lerp(dark_stone, weathered_stone, oxidation);
+float seam = pow(0.5 + 0.5 * sin(23.0 * bedding + phase.x * 6.0), 5.0);
+float weathering = ch("../rock_weathering");
+float grain_tone = 0.79 + 0.34 * grain;
+float seam_tone = 1.0 - lerp(0.12, 0.32, weathering) * seam;
+v@Cd = stone * grain_tone * seam_tone;
