@@ -16,6 +16,10 @@
 
 采纳六个独立 CLI 的运行证据。校验 CLI 成功退出、检查与导出 JSON 一致，以及缺失 HIP、错误 SOP、VEX 编译失败和拒绝覆盖的诊断。Mantra 许可失败后验证了 Karma CPU。[退出码、标准输出和错误日志](checkpoints/evidence/phase-02.json)
 
+## Phase 3
+
+采纳已通过的完整烟雾测试，包含六个独立进程、全部原始日志、441 点、400 个四边形、1600 个顶点，以及 PNG 640×480 解码结果。HIP 实际 SHA-256 与原始记录相同。[运行结果](checkpoints/evidence/phase-03.json) · [HIP](checkpoints/terrain.hip)
+
 ## 视觉审查
 
 `NEEDS_ARTIST_REVIEW`。构图、布光和美术呈现需要单独人工判断，自动检查以几何契约和 PNG 像素证据为准。
