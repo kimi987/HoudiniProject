@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "checks": {
+    "failed_output_absent": true,
+    "corrected_retry": true,
+    "concurrent_publish": true,
+    "checkpoint_unchanged": true,
+    "resume_after_interrupt": true
+  },
+  "checkpoint_sha256": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+  "steps": [
+    {
+      "name": "initial_failure",
+      "command": [
+        "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+        "-u",
+        "D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py",
+        "--vex",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-07\\retry-and-publish-t6ybeh3j\\retry.vex",
+        "--hip",
+        "D:\\Learn\\HoudiniProject\\Rock\\checkpoints\\terrain.hip",
+        "--node",
+        "/obj/terrain/OUT",
+        "--output-hip",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-07\\retry-and-publish-t6ybeh3j\\retry.hip"
+      ],
+      "stdout": "initial_failure.stdout.log",
+      "stderr": "initial_failure.stderr.log",
+      "expected_exit_code": 1,
+      "exit_code": 1,
+      "seconds": 3.645
+    },
+    {
+      "name": "corrected_retry",
+      "command": [
+        "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+        "-u",
+        "D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py",
+        "--vex",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-07\\retry-and-publish-t6ybeh3j\\retry.vex",
+        "--hip",
+        "D:\\Learn\\HoudiniProject\\Rock\\checkpoints\\terrain.hip",
+        "--node",
+        "/obj/terrain/OUT",
+        "--output-hip",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-07\\retry-and-publish-t6ybeh3j\\retry.hip"
+      ],
+      "stdout": "corrected_retry.stdout.log",
+      "stderr": "corrected_retry.stderr.log",
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "seconds": 3.668
+    }
+  ],
+  "run_directory": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-07\\retry-and-publish-t6ybeh3j",
+  "resume_checks": {
+    "status": "passed",
+    "selection_checks": 6,
+    "command_exit_code": 0,
+    "stdout": "Rock worktree changes:\n M ARCHITECTURE.md\n M PROJECT_STATUS.md\n M tools/check_phase.py\n?? tools/check_retry_and_publish.py\nResume Phase 7 (IN_PROGRESS)\n",
+    "stderr": ""
+  },
+  "logs": {
+    "initial_failure.stdout.log": "",
+    "initial_failure.stderr.log": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 55, in cook_sop\r\n    sop.cook(force=True)\r\n  File \"C:\\PROGRA~1/Side Effects Software/Houdini 20.5.487/houdini/python3.11libs\\hou.py\", line 17842, in cook\r\n    return _hou.OpNode_cook(self, *args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nhou.OperationFailed: The attempted operation failed.\r\nError while cooking.\r\n\r\nThe above exception was the direct cause of the following exception:\r\n\r\nTraceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 41, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 32, in main\r\n    report = geometry_report(wrangle)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 11, in geometry_report\r\n    geometry = cook_sop(sop)\r\n               ^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 59, in cook_sop\r\n    raise RuntimeError(f\"Cook failed at {sop.path()}\\n{messages}\") from error\r\nRuntimeError: Cook failed at /obj/terrain/execute_vex\r\nInvalid source /obj/terrain/execute_vex/attribvop1.\r\n(Error:       Syntax error, unexpected '}', expecting ')'.\t (15,1)).\r\nSyntax error, unexpected '}', expecting ')'.\t (15,1)\r\n",
+    "corrected_retry.stdout.log": "{\r\n  \"node\": \"/obj/terrain/execute_vex\",\r\n  \"node_type\": \"Sop/attribwrangle\",\r\n  \"point_count\": 441,\r\n  \"primitive_count\": 400,\r\n  \"vertex_count\": 1600,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.25,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"retry_marker\",\r\n        \"type\": \"Int\",\r\n        \"size\": 1,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": [],\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\phase-07\\\\retry-and-publish-t6ybeh3j\\\\retry.hip\"\r\n}\r\n",
+    "corrected_retry.stderr.log": ""
+  }
+}

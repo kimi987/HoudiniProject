@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -12,10 +13,11 @@ EVIDENCE = CHECKPOINT / "evidence"
 STATUS = ROOT / "PROJECT_STATUS.md"
 RECOVERY_DOCS = ("AGENTS.md", "PROJECT_STATUS.md", "ARCHITECTURE.md", "TEST_REPORT.md")
 CHECKPOINT_FILES = ("terrain.hip", "geometry.json", "preview.png")
+PHASE_STATES = {"NOT_STARTED", "IN_PROGRESS", "TESTING", "FAILED", "BLOCKED", "COMPLETED"}
 NEW_TESTS = {
     5: {"git_snapshot", "embedded_vex", "geometry_and_preview", "input_sha256"},
     6: {"custom_grid", "wrangle_classes", "empty_sop", "bad_node", "input_preserved"},
-    7: {"failed_output_absent", "corrected_retry", "concurrent_publish", "checkpoint_unchanged"},
+    7: {"failed_output_absent", "corrected_retry", "concurrent_publish", "checkpoint_unchanged", "resume_after_interrupt"},
     8: {"png_decodes", "resolution", "foreground_coverage", "foreground_colors"},
 }
 
@@ -37,7 +39,29 @@ def load_status() -> dict[int, str]:
     rows = re.findall(r"^\| (\d) \| [^|]+ \| ([A-Z_]+) \|", STATUS.read_text(encoding="utf-8"), re.M)
     phases = {int(phase): status for phase, status in rows}
     require(len(rows) == 10 and set(phases) == set(range(10)), "Expected one status row per phase")
+    require(set(phases.values()).issubset(PHASE_STATES), "Invalid project phase status")
     return phases
+
+
+def git_output(*arguments: str) -> str:
+    result = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
+    if result.returncode:
+        raise RuntimeError(f"Git {arguments} exited {result.returncode}\n{result.stdout}{result.stderr}")
+    return result.stdout.rstrip()
+
+
+def committed_phases() -> dict[int, str]:
+    commits = {}
+    history = git_output("log", "--format=%H%x09%s", "--", STATUS.name)
+    for line in history.splitlines():
+        match = re.fullmatch(r"([0-9a-f]+)\tHoudini phase ([0-9]): .+", line)
+        if match:
+            commits.setdefault(int(match[2]), match[1])
+    return commits
+
+
+def first_pending_phase(phases: dict[int, str], commits: dict[int, str]) -> int | None:
+    return next((phase for phase in range(10) if phases[phase] != "COMPLETED" or phase not in commits), None)
 
 
 def checkpoint_hashes() -> dict:
@@ -137,18 +161,31 @@ def check_phase(phase: int) -> None:
         (check_baseline, check_environment, check_cli_baseline, check_smoke, check_standards)[phase]()
 
 
+def resume_project() -> None:
+    check_baseline()
+    phases = load_status()
+    working_tree = git_output("status", "--short", "--", ".")
+    commits = committed_phases()
+    pending = first_pending_phase(phases, commits)
+    if working_tree:
+        print(f"Rock worktree changes:\n{working_tree}")
+    for phase in range(10 if pending is None else pending):
+        check_phase(phase)
+    if pending is None:
+        print("Phases 0–9 complete; saved evidence verified")
+    elif phases[pending] == "COMPLETED":
+        check_phase(pending)
+        print(f"Resume Phase {pending} (acceptance passed; commit pending)")
+    else:
+        print(f"Resume Phase {pending} ({phases[pending]})")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", type=int, nargs="?", choices=range(10))
     args = parser.parse_args()
     if args.phase is None:
-        for phase, status in sorted(load_status().items()):
-            if status != "COMPLETED":
-                print(f"Resume Phase {phase} ({status})")
-                break
-            check_phase(phase)
-        else:
-            print("Phases 0–9 complete; saved evidence verified")
+        resume_project()
         return
     check_phase(args.phase)
     print(f"Phase {args.phase} acceptance evidence passed")
