@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "prior_head": "fe429f729b50c637bc1ee6301f29e11345557c3f",
+  "scope": "Rock/",
+  "terrain_manifest": {
+    "terrain.hip": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+    "geometry.json": "6c7a456b04e85b77f8d37bc3f4d9406effcb2963f3b98ae73ede14d97e48bfd4",
+    "preview.png": "3285af095a4e4944ed7c67a6a4408923918e46bdacb81095cef0ab6520e048d3"
+  },
+  "existing_gate_output": [
+    "Rock worktree changes:",
+    " M PROJECT_STATUS.md",
+    "Phases 0�C9 complete; saved evidence verified"
+  ],
+  "asset": "editable procedural boulder with deterministic variants and a Karma CPU preview"
+}

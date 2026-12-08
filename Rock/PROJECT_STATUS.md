@@ -37,3 +37,26 @@
 | 预览构图、布光和美术呈现 | `NEEDS_ARTIST_REVIEW` |
 
 自动检查覆盖解码、尺寸、前景覆盖和颜色信号。待审图像见 [预览缓存](checkpoints/preview.png)。
+
+## 程序化岩石
+
+目标资产为有分面、矿物层理和风化细节的单块天然岩石。Houdini 内可修改种子、尺寸、比例、主岩面数量和风化量。交付新的 HIP、Karma CPU 预览、几何报告和可复跑的生成入口。阶段证据保存在 `checkpoints/rock/evidence/`。
+
+| Rock Phase | 范围 | 状态 | 自动验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| R0 | 目标与检查点基线 | COMPLETED | 旧 HIP、JSON、PNG 哈希吻合，恢复入口通过，Git 范围清晰 | [验收证据](checkpoints/rock/evidence/phase-00.json) |
+| R1 | 目标运行时与节点契约 | NOT_STARTED | 20.5.487 实测原生网格、属性、相机、布光所需参数 | 待更新 |
+| R2 | 岩石几何 | NOT_STARTED | 独立 VEX 在闭合三角基底上生成落地的多面体 | 待更新 |
+| R3 | 可编辑参数和生成器 | NOT_STARTED | 种子、尺度、比例、主岩面数、风化有实际作用，独立 CLI 可生成新 HIP | 待更新 |
+| R4 | 层理和材质 | NOT_STARTED | 点法线、岩色及粗糙度属性可读且变化，绑定内置材质 | 待更新 |
+| R5 | 摄影场景和预览 | NOT_STARTED | 内置相机、地面、灯光及 Karma CPU 完成实渲 | 待更新 |
+| R6 | 独立审核与多种子回归 | NOT_STARTED | 验证重算、变化、闭合拓扑、有限数值与参数边界 | 待更新 |
+| R7 | 文件保护与恢复 | NOT_STARTED | 独立重开与只读渲染成功，已有 HIP 路径拒绝覆盖 | 待更新 |
+| R8 | HIP 和预览交付 | NOT_STARTED | 成品和变体图可解码，检查点及报告哈希一致 | 待更新 |
+| R9 | 最终交付审计 | NOT_STARTED | 源码、文档与证据一致，Git 变更仅涉及 Rock | 待更新 |
+
+| Agent | 任务 | 状态 |
+| --- | --- | --- |
+| Main | 几何、生成器、预览集成和交付 | IN_PROGRESS |
+| architecture | 岩石建模方案与验收条件 | IN_PROGRESS |
+| baseline_audit | 原生布光和 Karma 参数探测 | IN_PROGRESS |
