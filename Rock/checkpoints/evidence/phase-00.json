@@ -1,3 +1,11 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4bf1aa19eca43d6bd4a97b50e23678c53e40f99d0531b028cdaf336ebad51c30
-size 386
+{
+  "status": "passed",
+  "source_run": "artifacts/smoke/run-8mg74y1d",
+  "checkpoint_sha256": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+  "source_commit": "0ebbdbcb42ff236deaed34e33d5efbad7c44a263",
+  "scope": "Rock/",
+  "agent_checks": [
+    "architecture links and recovery order",
+    "baseline report, raw logs and checkpoint hash audit"
+  ]
+}

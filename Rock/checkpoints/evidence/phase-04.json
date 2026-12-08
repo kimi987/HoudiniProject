@@ -1,3 +1,16 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:8d8a0dfdba87de0cdc2bb97289c156f713fb09c588ed29bcf19d9824c38bb9b6
-size 357
+{
+  "exit_code": 0,
+  "powershell_parsed": true,
+  "python_parsed": 11,
+  "markdown_checked": [
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    "docs/automation-testing.md",
+    "docs/environment-report.md",
+    "docs/houdini-20.5-api.md",
+    "docs/python-style.md",
+    "docs/vex-style.md",
+    "PROJECT_STATUS.md",
+    "TEST_REPORT.md"
+  ]
+}

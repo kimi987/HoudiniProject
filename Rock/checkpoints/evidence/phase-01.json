@@ -1,3 +1,53 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:be6ceef6d9f583a1fcb846ae1ececc8fdf79594d34e2d709d9614b63421541bd
-size 1832
+{
+  "environment": {
+    "status": "passed",
+    "expected_houdini_version": [
+      20,
+      5,
+      487
+    ],
+    "executable": "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+    "python_version": "3.11.7 (main, Feb 22 2024, 17:21:30) [MSC v.1935 64 bit (AMD64)]",
+    "package_processing_disabled": true,
+    "user_env_disabled": true,
+    "houdini_version": [
+      20,
+      5,
+      487
+    ],
+    "hom_module": "C:\\PROGRA~1/Side Effects Software/Houdini 20.5.487/houdini/python3.11libs\\hou.py",
+    "installation": "C:/PROGRA~1/Side Effects Software/Houdini 20.5.487",
+    "license": "Commercial",
+    "ui_available": false,
+    "preferences": "D:/Learn/HoudiniProject/Rock/artifacts/environment/preferences20.5",
+    "houdini_path": [
+      "D:/Learn/HoudiniProject/Rock",
+      "D:/Learn/HoudiniProject/Rock/artifacts/environment/preferences20.5",
+      "C:/PROGRA~1/Side Effects Software/Houdini 20.5.487/houdini",
+      "C:/PROGRA~1/Side Effects Software/Houdini 20.5.487/bin"
+    ],
+    "grid": {
+      "node": "/obj/environment_probe/grid",
+      "node_type": "grid",
+      "points": 4,
+      "primitives": 1,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "run": {
+    "executable": "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+    "arguments": [
+      "-u",
+      "D:\\Learn\\HoudiniProject\\Rock\\tools\\check_environment.py",
+      "--report",
+      "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\environment\\environment.json"
+    ],
+    "exit_code": 0,
+    "path_resolves_hython": false,
+    "stdout": "stdout.log",
+    "stderr": "stderr.log"
+  },
+  "stdout": "Environment check passed: D:\\Learn\\HoudiniProject\\Rock\\artifacts\\environment\\environment.json\r\n",
+  "stderr": ""
+}

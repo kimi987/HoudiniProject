@@ -1,3 +1,205 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:ffc6bd1ca3e8896add5588a9a4a8862c694a1f2100dc8349562c30d606352461
-size 11154
+{
+  "result": {
+    "status": "passed",
+    "houdini_version": [
+      20,
+      5,
+      487
+    ],
+    "steps": [
+      {
+        "name": "create",
+        "command": [
+          "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+          "-u",
+          "D:\\Learn\\HoudiniProject\\Rock\\tools\\create_test_hip.py",
+          "--output",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\terrain.hip"
+        ],
+        "stdout": "create.stdout.log",
+        "stderr": "create.stderr.log",
+        "expected_exit_code": 0,
+        "exit_code": 0,
+        "seconds": 3.608
+      },
+      {
+        "name": "inspect",
+        "command": [
+          "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+          "-u",
+          "D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py",
+          "--hip",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\terrain.hip",
+          "--node",
+          "/obj/terrain/OUT"
+        ],
+        "stdout": "inspect.stdout.log",
+        "stderr": "inspect.stderr.log",
+        "expected_exit_code": 0,
+        "exit_code": 0,
+        "seconds": 3.567
+      },
+      {
+        "name": "export",
+        "command": [
+          "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+          "-u",
+          "D:\\Learn\\HoudiniProject\\Rock\\tools\\export_geometry_report.py",
+          "--hip",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\terrain.hip",
+          "--node",
+          "/obj/terrain/OUT",
+          "--output",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\geometry.json"
+        ],
+        "stdout": "export.stdout.log",
+        "stderr": "export.stderr.log",
+        "expected_exit_code": 0,
+        "exit_code": 0,
+        "seconds": 3.527
+      },
+      {
+        "name": "render",
+        "command": [
+          "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+          "-u",
+          "D:\\Learn\\HoudiniProject\\Rock\\tools\\render_preview.py",
+          "--hip",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\terrain.hip",
+          "--node",
+          "/obj/terrain/OUT",
+          "--output",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\preview.png",
+          "--width",
+          "640",
+          "--height",
+          "480"
+        ],
+        "stdout": "render.stdout.log",
+        "stderr": "render.stderr.log",
+        "expected_exit_code": 0,
+        "exit_code": 0,
+        "seconds": 7.947
+      },
+      {
+        "name": "verify",
+        "command": [
+          "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+          "-u",
+          "D:\\Learn\\HoudiniProject\\Rock\\tools\\verify_test_hip.py",
+          "--hip",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\terrain.hip",
+          "--report",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\geometry.json",
+          "--preview",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\preview.png",
+          "--width",
+          "640",
+          "--height",
+          "480"
+        ],
+        "stdout": "verify.stdout.log",
+        "stderr": "verify.stderr.log",
+        "expected_exit_code": 0,
+        "exit_code": 0,
+        "seconds": 3.561
+      },
+      {
+        "name": "reject_invalid_vex",
+        "command": [
+          "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+          "-u",
+          "D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py",
+          "--vex",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\invalid.vex",
+          "--output-hip",
+          "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\invalid.hip"
+        ],
+        "stdout": "reject_invalid_vex.stdout.log",
+        "stderr": "reject_invalid_vex.stderr.log",
+        "expected_exit_code": 1,
+        "exit_code": 1,
+        "seconds": 3.694
+      }
+    ],
+    "artifacts": {
+      "hip": "terrain.hip",
+      "geometry": "geometry.json",
+      "preview": "preview.png"
+    },
+    "hip_sha256": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+    "checks": {
+      "geometry": {
+        "node": "/obj/terrain/OUT",
+        "node_type": "Sop/null",
+        "point_count": 441,
+        "primitive_count": 400,
+        "vertex_count": 1600,
+        "bounds": {
+          "min": [
+            -1.0,
+            0.0,
+            -1.0
+          ],
+          "max": [
+            1.0,
+            0.25,
+            1.0
+          ]
+        },
+        "attributes": {
+          "point": [
+            {
+              "name": "Cd",
+              "type": "Float",
+              "size": 3,
+              "array": false
+            },
+            {
+              "name": "N",
+              "type": "Float",
+              "size": 3,
+              "array": false
+            },
+            {
+              "name": "P",
+              "type": "Float",
+              "size": 3,
+              "array": false
+            }
+          ],
+          "vertex": [],
+          "primitive": [],
+          "detail": []
+        },
+        "warnings": [],
+        "validated_center_points": 1,
+        "validated_edge_points": 80
+      },
+      "preview": {
+        "width": 640,
+        "height": 480,
+        "center_rgba": [
+          108,
+          78,
+          31,
+          255
+        ]
+      }
+    }
+  },
+  "logs": {
+    "create.stdout.log": "{\r\n  \"node\": \"/obj/terrain/OUT\",\r\n  \"node_type\": \"Sop/null\",\r\n  \"point_count\": 441,\r\n  \"primitive_count\": 400,\r\n  \"vertex_count\": 1600,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.25,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": [],\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\smoke\\\\run-8mg74y1d\\\\terrain.hip\"\r\n}\r\n",
+    "create.stderr.log": "",
+    "inspect.stdout.log": "{\r\n  \"node\": \"/obj/terrain/OUT\",\r\n  \"node_type\": \"Sop/null\",\r\n  \"point_count\": 441,\r\n  \"primitive_count\": 400,\r\n  \"vertex_count\": 1600,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.25,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": []\r\n}\r\n",
+    "inspect.stderr.log": "",
+    "export.stdout.log": "Saved geometry report to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\geometry.json\r\n",
+    "export.stderr.log": "",
+    "render.stdout.log": "19:39:28  rop_usdrender frame 1\nSaved 640x480 preview to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\smoke\\run-8mg74y1d\\preview.png\r\n",
+    "render.stderr.log": "",
+    "verify.stdout.log": "{\r\n  \"geometry\": {\r\n    \"node\": \"/obj/terrain/OUT\",\r\n    \"node_type\": \"Sop/null\",\r\n    \"point_count\": 441,\r\n    \"primitive_count\": 400,\r\n    \"vertex_count\": 1600,\r\n    \"bounds\": {\r\n      \"min\": [\r\n        -1.0,\r\n        0.0,\r\n        -1.0\r\n      ],\r\n      \"max\": [\r\n        1.0,\r\n        0.25,\r\n        1.0\r\n      ]\r\n    },\r\n    \"attributes\": {\r\n      \"point\": [\r\n        {\r\n          \"name\": \"Cd\",\r\n          \"type\": \"Float\",\r\n          \"size\": 3,\r\n          \"array\": false\r\n        },\r\n        {\r\n          \"name\": \"N\",\r\n          \"type\": \"Float\",\r\n          \"size\": 3,\r\n          \"array\": false\r\n        },\r\n        {\r\n          \"name\": \"P\",\r\n          \"type\": \"Float\",\r\n          \"size\": 3,\r\n          \"array\": false\r\n        }\r\n      ],\r\n      \"vertex\": [],\r\n      \"primitive\": [],\r\n      \"detail\": []\r\n    },\r\n    \"warnings\": [],\r\n    \"validated_center_points\": 1,\r\n    \"validated_edge_points\": 80\r\n  },\r\n  \"preview\": {\r\n    \"width\": 640,\r\n    \"height\": 480,\r\n    \"center_rgba\": [\r\n      108,\r\n      78,\r\n      31,\r\n      255\r\n    ]\r\n  }\r\n}\r\n",
+    "verify.stderr.log": "",
+    "reject_invalid_vex.stdout.log": "",
+    "reject_invalid_vex.stderr.log": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 55, in cook_sop\r\n    sop.cook(force=True)\r\n  File \"C:\\PROGRA~1/Side Effects Software/Houdini 20.5.487/houdini/python3.11libs\\hou.py\", line 17842, in cook\r\n    return _hou.OpNode_cook(self, *args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nhou.OperationFailed: The attempted operation failed.\r\nError while cooking.\r\n\r\nThe above exception was the direct cause of the following exception:\r\n\r\nTraceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 41, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 32, in main\r\n    report = geometry_report(wrangle)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 11, in geometry_report\r\n    geometry = cook_sop(sop)\r\n               ^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 59, in cook_sop\r\n    raise RuntimeError(f\"Cook failed at {sop.path()}\\n{messages}\") from error\r\nRuntimeError: Cook failed at /obj/vex_test/execute_vex\r\nInvalid source /obj/vex_test/execute_vex/attribvop1.\r\n(Error:       Syntax error, unexpected '}', expecting ')'.\t (15,1)).\r\nSyntax error, unexpected '}', expecting ')'.\t (15,1)\r\n"
+  }
+}

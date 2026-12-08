@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checkpoint_sha256": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+  "checks": {
+    "git_snapshot": true,
+    "embedded_vex": true,
+    "geometry_and_preview": true,
+    "input_sha256": true
+  },
+  "commit": "47049f5a0d801127c262d232064cb7fea0990085",
+  "run_directory": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\restore-b019dbc66e574422be5c05f08a8bb5b3",
+  "exit_code": 0,
+  "stdout": "{\r\n  \"geometry\": {\r\n    \"node\": \"/obj/terrain/OUT\",\r\n    \"node_type\": \"Sop/null\",\r\n    \"point_count\": 441,\r\n    \"primitive_count\": 400,\r\n    \"vertex_count\": 1600,\r\n    \"bounds\": {\r\n      \"min\": [\r\n        -1.0,\r\n        0.0,\r\n        -1.0\r\n      ],\r\n      \"max\": [\r\n        1.0,\r\n        0.25,\r\n        1.0\r\n      ]\r\n    },\r\n    \"attributes\": {\r\n      \"point\": [\r\n        {\r\n          \"name\": \"Cd\",\r\n          \"type\": \"Float\",\r\n          \"size\": 3,\r\n          \"array\": false\r\n        },\r\n        {\r\n          \"name\": \"N\",\r\n          \"type\": \"Float\",\r\n          \"size\": 3,\r\n          \"array\": false\r\n        },\r\n        {\r\n          \"name\": \"P\",\r\n          \"type\": \"Float\",\r\n          \"size\": 3,\r\n          \"array\": false\r\n        }\r\n      ],\r\n      \"vertex\": [],\r\n      \"primitive\": [],\r\n      \"detail\": []\r\n    },\r\n    \"warnings\": [],\r\n    \"validated_center_points\": 1,\r\n    \"validated_edge_points\": 80\r\n  },\r\n  \"preview\": {\r\n    \"width\": 640,\r\n    \"height\": 480,\r\n    \"center_rgba\": [\r\n      108,\r\n      78,\r\n      31,\r\n      255\r\n    ]\r\n  }\r\n}\r\n",
+  "stderr": "",
+  "recovery": "Git archive shell was denied. Git cat-file and SHA-256-checked local Git LFS objects restored the committed bytes."
+}

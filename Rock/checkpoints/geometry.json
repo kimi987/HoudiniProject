@@ -1,3 +1,45 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:6c7a456b04e85b77f8d37bc3f4d9406effcb2963f3b98ae73ede14d97e48bfd4
-size 691
+{
+  "node": "/obj/terrain/OUT",
+  "node_type": "Sop/null",
+  "point_count": 441,
+  "primitive_count": 400,
+  "vertex_count": 1600,
+  "bounds": {
+    "min": [
+      -1.0,
+      0.0,
+      -1.0
+    ],
+    "max": [
+      1.0,
+      0.25,
+      1.0
+    ]
+  },
+  "attributes": {
+    "point": [
+      {
+        "name": "Cd",
+        "type": "Float",
+        "size": 3,
+        "array": false
+      },
+      {
+        "name": "N",
+        "type": "Float",
+        "size": 3,
+        "array": false
+      },
+      {
+        "name": "P",
+        "type": "Float",
+        "size": 3,
+        "array": false
+      }
+    ],
+    "vertex": [],
+    "primitive": [],
+    "detail": []
+  },
+  "warnings": []
+}

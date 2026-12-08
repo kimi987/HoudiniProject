@@ -1,3 +1,112 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:6fe5009dafc5e97ce7a82fbbdf5c1b4754318843f19442a6c137c6c62c8e2720
-size 12340
+{
+  "create-network": {
+    "exit_code": 0,
+    "stdout": "Saved /obj/terrain/OUT to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\tools-validation\\entry points\\network.hip\r\n",
+    "stderr": ""
+  },
+  "create-test": {
+    "exit_code": 0,
+    "stdout": "{\r\n  \"node\": \"/obj/terrain/OUT\",\r\n  \"node_type\": \"Sop/null\",\r\n  \"point_count\": 441,\r\n  \"primitive_count\": 400,\r\n  \"vertex_count\": 1600,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.25,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": [],\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\tools-validation\\\\entry points\\\\tool test.hip\"\r\n}\r\n",
+    "stderr": ""
+  },
+  "export": {
+    "exit_code": 0,
+    "stdout": "Saved geometry report to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\tools-validation\\entry points\\geometry.json\r\n",
+    "stderr": ""
+  },
+  "inspect": {
+    "exit_code": 0,
+    "stdout": "{\r\n  \"node\": \"/obj/terrain/OUT\",\r\n  \"node_type\": \"Sop/null\",\r\n  \"point_count\": 441,\r\n  \"primitive_count\": 400,\r\n  \"vertex_count\": 1600,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.25,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": []\r\n}\r\n",
+    "stderr": ""
+  },
+  "inspect-network": {
+    "exit_code": 0,
+    "stdout": "{\r\n  \"node\": \"/obj/terrain/OUT\",\r\n  \"node_type\": \"Sop/null\",\r\n  \"point_count\": 35,\r\n  \"primitive_count\": 24,\r\n  \"vertex_count\": 96,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.25,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": []\r\n}\r\n",
+    "stderr": ""
+  },
+  "inspect-vex": {
+    "exit_code": 0,
+    "stdout": "{\r\n  \"node\": \"/obj/vex_test/execute_vex\",\r\n  \"node_type\": \"Sop/attribwrangle\",\r\n  \"point_count\": 9,\r\n  \"primitive_count\": 4,\r\n  \"vertex_count\": 16,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.25,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": []\r\n}\r\n",
+    "stderr": ""
+  },
+  "render-karma": {
+    "exit_code": 0,
+    "stdout": "19:34:31  rop_usdrender frame 1\nSaved 320x240 preview to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\tools-validation\\entry points\\preview.png\r\n",
+    "stderr": ""
+  },
+  "valid-vex": {
+    "exit_code": 0,
+    "stdout": "{\r\n  \"node\": \"/obj/vex_test/execute_vex\",\r\n  \"node_type\": \"Sop/attribwrangle\",\r\n  \"point_count\": 9,\r\n  \"primitive_count\": 4,\r\n  \"vertex_count\": 16,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.25,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": [],\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\tools-validation\\\\entry points\\\\vex.hip\"\r\n}\r\n",
+    "stderr": ""
+  },
+  "invalid-vex": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 55, in cook_sop\r\n    sop.cook(force=True)\r\n  File \"C:\\PROGRA~1/Side Effects Software/Houdini 20.5.487/houdini/python3.11libs\\hou.py\", line 17842, in cook\r\n    return _hou.OpNode_cook(self, *args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nhou.OperationFailed: The attempted operation failed.\r\nError while cooking.\r\n\r\nThe above exception was the direct cause of the following exception:\r\n\r\nTraceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 41, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 32, in main\r\n    report = geometry_report(wrangle)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 11, in geometry_report\r\n    geometry = cook_sop(sop)\r\n               ^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 59, in cook_sop\r\n    raise RuntimeError(f\"Cook failed at {sop.path()}\\n{messages}\") from error\r\nRuntimeError: Cook failed at /obj/vex_test/execute_vex\r\nInvalid source /obj/vex_test/execute_vex/attribvop1.\r\n(Error:       Syntax error, unexpected '}', expecting ')'.\t (15,1)).\r\nSyntax error, unexpected '}', expecting ')'.\t (15,1)\r\n"
+  },
+  "missing-hip": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 55, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 51, in main\r\n    print(format_json(geometry_report(load_sop(args.hip, args.node))), end=\"\")\r\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 44, in load_sop\r\n    raise FileNotFoundError(f\"HIP input file does not exist: {path.resolve()}\")\r\nFileNotFoundError: HIP input file does not exist: D:\\Learn\\HoudiniProject\\Rock\\artifacts\\tools-validation\\entry points\\missing.hip\r\n"
+  },
+  "missing-node": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 55, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 51, in main\r\n    print(format_json(geometry_report(load_sop(args.hip, args.node))), end=\"\")\r\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 48, in load_sop\r\n    raise ValueError(f\"No SOP node at {node_path} in {path.resolve()}\")\r\nValueError: No SOP node at /obj/does_not_exist in D:\\Learn\\HoudiniProject\\Rock\\artifacts\\tools-validation\\entry points\\tool test.hip\r\n"
+  },
+  "same-hip": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 41, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 36, in main\r\n    report[\"hip\"] = str(save_hip(args.output_hip))\r\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 98, in save_hip\r\n    output = new_output(path, HIP_SUFFIXES)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 80, in new_output\r\n    raise FileExistsError(f\"Output already exists: {path.absolute()}\")\r\nFileExistsError: Output already exists: D:\\Learn\\HoudiniProject\\Rock\\artifacts\\tools-validation\\entry points\\tool test.hip\r\n"
+  },
+  "render": {
+    "exit_code": 1,
+    "stdout": "19:32:20  preview_render frame 1\n",
+    "stderr": "No licenses could be found to run this application.\r\n\tPlease check for a valid license server host\r\nTraceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\render_preview.py\", line 74, in main\r\n    render.render(frame_range=(1, 1), output_file=staged_path.as_posix(), verbose=True)\r\n  File \"C:\\PROGRA~1/Side Effects Software/Houdini 20.5.487/houdini/python3.11libs\\hou.py\", line 80957, in render\r\n    return _hou.RopNode_render(self, *args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nhou.OperationFailed: The attempted operation failed.\r\nError:       Command Exit Code: 3\r\nWarning:     A head-light was automatically added to the scene.  If the soho_autoheadlight parameter cannot be found in the Objects tab, add the rendering property to control this behaviour.\r\n\r\nThe above exception was the direct cause of the following exception:\r\n\r\nTraceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\render_preview.py\", line 84, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\render_preview.py\", line 77, in main\r\n    raise RuntimeError(f\"Mantra render failed at {render.path()}\\n{diagnostics}\") from error\r\nRuntimeError: Mantra render failed at /out/preview_render\r\nCommand Exit Code: 3\r\nA head-light was automatically added to the scene.  If the soho_autoheadlight parameter cannot be found in the Objects tab, add the rendering property to control this behaviour.\r\n"
+  },
+  "exported_geometry": {
+    "node": "/obj/terrain/OUT",
+    "node_type": "Sop/null",
+    "point_count": 441,
+    "primitive_count": 400,
+    "vertex_count": 1600,
+    "bounds": {
+      "min": [
+        -1.0,
+        0.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        0.25,
+        1.0
+      ]
+    },
+    "attributes": {
+      "point": [
+        {
+          "name": "Cd",
+          "type": "Float",
+          "size": 3,
+          "array": false
+        },
+        {
+          "name": "N",
+          "type": "Float",
+          "size": 3,
+          "array": false
+        },
+        {
+          "name": "P",
+          "type": "Float",
+          "size": 3,
+          "array": false
+        }
+      ],
+      "vertex": [],
+      "primitive": [],
+      "detail": []
+    },
+    "warnings": []
+  }
+}

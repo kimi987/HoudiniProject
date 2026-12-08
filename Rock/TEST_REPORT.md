@@ -24,6 +24,10 @@
 
 在当前文档集合上复验 Python 3.11 语法、PowerShell 解析和 Markdown 本地链接。可运行规范所记录的清洁会话 smoke 命令已在 Phase 3 成功退出，探测和 smoke 实验沿用原始运行。[静态验收](checkpoints/evidence/phase-04.json)
 
+## Phase 5
+
+从 Phase 3 提交恢复 HIP、JSON、PNG 与哈希清单。Git archive 的子 shell 被沙箱拒绝后改用 git cat-file，并按 SHA-256 解析旧提交继承的本地 Git LFS 对象。新的 hython 在无外部 VEX 的快照中成功验证几何和预览，恢复件哈希保持一致。Rock 检查点此后直接保存为 Git blob。[恢复验收与原始日志](checkpoints/evidence/phase-05.json)
+
 ## 视觉审查
 
 `NEEDS_ARTIST_REVIEW`。构图、布光和美术呈现需要单独人工判断，自动检查以几何契约和 PNG 像素证据为准。
