@@ -14,7 +14,7 @@
 | 5 | 从提交恢复检查点 | COMPLETED | 从 Phase 3 提交提取缓存和 HIP，独立重开，几何和 PNG 通过同一契约 | [验收证据](checkpoints/evidence/phase-05.json) · [HIP](checkpoints/terrain.hip) |
 | 6 | CLI 回归 | COMPLETED | 路径、Wrangle 运行范围、输入输出保护和空几何等边界有可重放检查 | [验收证据](checkpoints/evidence/phase-06.json) · [HIP](checkpoints/terrain.hip) |
 | 7 | 失败恢复和并发发布 | COMPLETED | 失败保留诊断，修复后可重试，竞争路径只有一个发布者 | [验收证据](checkpoints/evidence/phase-07.json) · [HIP](checkpoints/terrain.hip) |
-| 8 | 预览交付 | NOT_STARTED | PNG 有正确画幅、可见几何和前景颜色，艺术判断独立记录 | 待更新 |
+| 8 | 预览交付 | COMPLETED | PNG 有正确画幅、可见几何和前景颜色，艺术判断独立记录 | [验收证据](checkpoints/evidence/phase-08.json) · [HIP](checkpoints/terrain.hip) |
 | 9 | 最终交付审计 | NOT_STARTED | 所有阶段证据、检查点哈希、提交范围和交付路径一致 | 待更新 |
 
 ## Agent 状态
@@ -24,12 +24,15 @@
 | Main | 依赖排序、验收、集成、检查点与提交 | IN_PROGRESS |
 | architecture | Phase 0 架构与恢复说明 | COMPLETED |
 | baseline_audit | Phase 0 既有验收证据审计 | COMPLETED |
-
 | architecture | Phase 6 Grid 密度与 VEX 运行范围 | COMPLETED |
 | baseline_audit | Phase 6 空 SOP 和输入保护 | COMPLETED |
-
 | architecture | Phase 7 失败重试与并发发布 | COMPLETED |
+| baseline_audit | Phase 8 预览客观指标 | COMPLETED |
 
 ## 人工视觉审查
 
-`NEEDS_ARTIST_REVIEW` 适用于预览的构图、布光和美术呈现。自动检查覆盖解码、尺寸和像素内容。当前尚无人工审查记录。
+| 项目 | 状态 |
+| --- | --- |
+| 预览构图、布光和美术呈现 | `NEEDS_ARTIST_REVIEW` |
+
+自动检查覆盖解码、尺寸、前景覆盖和颜色信号。待审图像见 [预览缓存](checkpoints/preview.png)。

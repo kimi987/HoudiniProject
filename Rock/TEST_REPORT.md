@@ -36,6 +36,10 @@
 
 失败 VEX 退出 1 且无残留，修正后同路径保存成功，重开读回 441 个标记值。两个发布者均完成暂存后竞争同一文件，最终只有一个胜者，产物逐字节与胜者一致。恢复命令核对 Git，并验证已通过但待提交等六种状态选择。[重试、并发和恢复证据](checkpoints/evidence/phase-07.json)
 
+## Phase 8
+
+已提交 PNG 可解码为 640×480。按 alpha ≥128 计前景覆盖 13.39%，前景暖色像素 49.74%、冷色像素 36.77%。实际 PNG 与提交对象的 SHA-256 一致。构图、布光和美术呈现另列为 NEEDS_ARTIST_REVIEW。[像素计数、阈值与日志](checkpoints/evidence/phase-08.json) · [待审预览](checkpoints/preview.png)
+
 ## 视觉审查
 
 `NEEDS_ARTIST_REVIEW`。构图、布光和美术呈现需要单独人工判断，自动检查以几何契约和 PNG 像素证据为准。

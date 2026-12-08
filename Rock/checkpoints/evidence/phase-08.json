@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "checks": {
+    "png_decodes": true,
+    "resolution": true,
+    "foreground_coverage": true,
+    "foreground_colors": true
+  },
+  "artist_review": "NEEDS_ARTIST_REVIEW",
+  "run_directory": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-08\\launcher-a9df17fa7f3a4e1da039577f18f5afef\\preview-ej5_fy00",
+  "thresholds": {
+    "min_foreground_alpha": 128,
+    "foreground_fraction_range": [
+      0.05,
+      0.8
+    ],
+    "min_red_blue_difference": 8,
+    "min_warm_and_cool_fraction_of_foreground": 0.01
+  },
+  "preview_sha256": "3285af095a4e4944ed7c67a6a4408923918e46bdacb81095cef0ab6520e048d3",
+  "checkpoint_sha256": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+  "metrics": {
+    "width": 640,
+    "height": 480,
+    "total_pixels": 307200,
+    "foreground_pixels": 41132,
+    "foreground_fraction": 0.13389322916666666,
+    "warm_pixels": 20461,
+    "cool_pixels": 15126,
+    "warm_fraction_of_foreground": 0.49744724302246424,
+    "cool_fraction_of_foreground": 0.3677428765924341
+  },
+  "launcher": {
+    "exit_code": 0,
+    "stdout": "Preview delivery checks passed: D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-08\\launcher-a9df17fa7f3a4e1da039577f18f5afef\\preview-ej5_fy00\\result.json\r\n",
+    "stderr": ""
+  },
+  "committed_delivery": {
+    "committed_hashes": {
+      "terrain.hip": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+      "geometry.json": "6c7a456b04e85b77f8d37bc3f4d9406effcb2963f3b98ae73ede14d97e48bfd4",
+      "preview.png": "3285af095a4e4944ed7c67a6a4408923918e46bdacb81095cef0ab6520e048d3"
+    },
+    "png_header": [
+      640,
+      480
+    ],
+    "artist_review": "NEEDS_ARTIST_REVIEW"
+  }
+}
