@@ -1,0 +1,24 @@
+// Six positive-offset anchors bound every ray. The remaining planes fracture
+// the volume at jittered, approximately uniform directions.
+int seed = chi("../rock_seed");
+int plane_count = chi("../rock_planes");
+vector normals[] = array({1,0,0}, {-1,0,0}, {0,1,0}, {0,-1,0}, {0,0,1}, {0,0,-1});
+float offsets[];
+for (int i = 0; i < len(normals); ++i)
+    append(offsets, fit01(rand(set(seed, i, 11)), 0.78, 1.04));
+
+int fracture_count = plane_count - len(normals);
+float rotation = 6.283185307 * rand(set(seed, 0, 31));
+for (int i = 0; i < fracture_count; ++i)
+{
+    float fraction = (i + fit01(rand(set(seed, i, 37)), 0.20, 0.80)) / fracture_count;
+    float y = lerp(-0.97, 0.97, fraction);
+    float horizontal = sqrt(1.0 - y * y);
+    float azimuth = rotation + 2.399963230 * i + fit01(rand(set(seed, i, 41)), -0.42, 0.42);
+    append(normals, set(horizontal * cos(azimuth), y, horizontal * sin(azimuth)));
+    append(offsets, fit01(rand(set(seed, i, 43)), 0.68, 0.97));
+}
+
+v[]@support_normals = normals;
+f[]@support_offsets = offsets;
+i@rock_seed = seed;

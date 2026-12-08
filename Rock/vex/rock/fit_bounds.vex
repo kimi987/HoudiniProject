@@ -1,0 +1,7 @@
+// The sealed mesh has positive width and depth. Match the wider horizontal
+// dimension to the requested size, with its base at Y=0.
+vector minimum = getbbox_min(0);
+vector maximum = getbbox_max(0);
+vector dimensions = maximum - minimum;
+vector pivot = set(0.5 * (maximum.x + minimum.x), minimum.y, 0.5 * (maximum.z + minimum.z));
+@P = (@P - pivot) * (ch("../rock_size") / max(dimensions.x, dimensions.z));
