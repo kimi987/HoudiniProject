@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "hip_sha256": "f1093c6cbcdaabe414030fc74a15f53ed9df6249183c10739cd9c2277a9a3f53",
+  "terrain_sha256": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+  "isolated_preview_sha256": "c6b602970b509bb63487a8d70ac0ae2d7067c5dc5b9e3391124dde0a62e64c17",
+  "isolated_dimensions": [
+    480,
+    640
+  ],
+  "operations": {
+    "create": {
+      "command": [
+        "create_procedural_rock.py",
+        "--output",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\procedural_rock.hip"
+      ],
+      "exit_code": 0,
+      "stdout": "{\r\n  \"node\": \"/obj/procedural_rock/OUT_ROCK\",\r\n  \"node_type\": \"Sop/null\",\r\n  \"point_count\": 14709,\r\n  \"primitive_count\": 28956,\r\n  \"vertex_count\": 87326,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.2000000476837158,\r\n      0.0,\r\n      -0.8845874667167664\r\n    ],\r\n    \"max\": [\r\n      1.2000000476837158,\r\n      1.176340103149414,\r\n      0.8845874667167664\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"rest\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"primitive\": [],\r\n    \"detail\": [\r\n      {\r\n        \"name\": \"rock_seed\",\r\n        \"type\": \"Int\",\r\n        \"size\": 1,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"support_normals\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": true\r\n      },\r\n      {\r\n        \"name\": \"support_offsets\",\r\n        \"type\": \"Float\",\r\n        \"size\": 1,\r\n        \"array\": true\r\n      }\r\n    ]\r\n  },\r\n  \"warnings\": [],\r\n  \"settings\": {\r\n    \"seed\": 206,\r\n    \"size\": 2.4,\r\n    \"proportions\": [\r\n      1.18,\r\n      0.75,\r\n      0.92\r\n    ],\r\n    \"planes\": 16,\r\n    \"weathering\": 0.42,\r\n    \"resolution\": 40\r\n  },\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\rock-recovery\\\\procedural_rock.hip\"\r\n}\r\n",
+      "stderr": ""
+    },
+    "reject_hip_overwrite": {
+      "command": [
+        "create_procedural_rock.py",
+        "--seed",
+        "17",
+        "--output",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\procedural_rock.hip"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\create_procedural_rock.py\", line 70, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\create_procedural_rock.py\", line 58, in main\r\n    target = new_output(args.output, HIP_SUFFIXES)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 80, in new_output\r\n    raise FileExistsError(f\"Output already exists: {path.absolute()}\")\r\nFileExistsError: Output already exists: D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\procedural_rock.hip\r\n"
+    },
+    "isolated_render": {
+      "command": [
+        "render_procedural_rock.py",
+        "--hip",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\isolated scene\\procedural_rock.hip",
+        "--output",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\isolated-preview.png",
+        "--seed",
+        "81",
+        "--width",
+        "480",
+        "--height",
+        "640",
+        "--samples",
+        "12"
+      ],
+      "exit_code": 0,
+      "stdout": "20:27:26  rop_usdrender frame 1\nSaved 480x640 rock preview to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\isolated-preview.png\r\n",
+      "stderr": ""
+    },
+    "reject_png_overwrite": {
+      "command": [
+        "render_procedural_rock.py",
+        "--hip",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\isolated scene\\procedural_rock.hip",
+        "--output",
+        "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\isolated-preview.png"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\render_procedural_rock.py\", line 54, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\render_procedural_rock.py\", line 24, in main\r\n    output = new_output(args.output, (\".png\",))\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 80, in new_output\r\n    raise FileExistsError(f\"Output already exists: {path.absolute()}\")\r\nFileExistsError: Output already exists: D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-recovery\\isolated-preview.png\r\n"
+    }
+  }
+}
