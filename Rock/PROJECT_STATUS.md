@@ -1,0 +1,30 @@
+# Houdini 自动化项目状态
+
+以 Windows 上的 Houdini 20.5.487 为验收目标。阶段按 0 到 9 执行，自动验收通过后提交本阶段，再开始后继阶段。各阶段复用最近一个仍通过验收的 HIP 检查点。[架构与恢复说明](ARCHITECTURE.md) · [验收报告](TEST_REPORT.md)
+
+状态含义为 `NOT_STARTED` 待启动、`IN_PROGRESS` 实施中、`TESTING` 验收中、`FAILED` 验收失败待修复、`BLOCKED` 存在外部或关键阻塞、`COMPLETED` 已通过验收并完成交付。每行记录当前状态，历史状态可通过各次 Git 提交和验收记录追溯。
+
+| Phase | 范围 | 状态 | 自动验收 | 证据 |
+| --- | --- | --- | --- | --- |
+| 0 | 恢复基线与 Git 作用域 | COMPLETED | 四份恢复文档可读，已有 HIP 和缓存与已通过的运行一致，Git 写入仅涉及 Rock | [验收证据](checkpoints/evidence/phase-00.json) · [HIP](checkpoints/terrain.hip) |
+| 1 | Houdini、hython 和 HOM | NOT_STARTED | 版本 20.5.487，Python 3.11.7，最小 Grid cook 为 4 点 1 面 | 待更新 |
+| 2 | 六个独立工具 | NOT_STARTED | 六个入口成功，错误路径、VEX 编译错误和写入冲突有完整诊断 | 待更新 |
+| 3 | 自动化 HIP 测试 | NOT_STARTED | 跨进程 reopen、441 点、400 个四边形、法线颜色和 PNG 校验、HIP 哈希一致 | 待更新 |
+| 4 | 项目开发与测试规范 | NOT_STARTED | Python 和 PowerShell 静态检查、本地文档链接及文档命令验证 | 待更新 |
+| 5 | 从提交恢复检查点 | NOT_STARTED | 从 Phase 3 提交提取缓存和 HIP，独立重开，几何和 PNG 通过同一契约 | 待更新 |
+| 6 | CLI 回归 | NOT_STARTED | 路径、Wrangle 运行范围、输入输出保护和空几何等边界有可重放检查 | 待更新 |
+| 7 | 失败恢复和并发发布 | NOT_STARTED | 失败保留诊断，修复后可重试，竞争路径只有一个发布者 | 待更新 |
+| 8 | 预览交付 | NOT_STARTED | PNG 有正确画幅、可见几何和前景颜色，艺术判断独立记录 | 待更新 |
+| 9 | 最终交付审计 | NOT_STARTED | 所有阶段证据、检查点哈希、提交范围和交付路径一致 | 待更新 |
+
+## Agent 状态
+
+| Agent | 任务 | 状态 |
+| --- | --- | --- |
+| Main | 依赖排序、验收、集成、检查点与提交 | IN_PROGRESS |
+| architecture | Phase 0 架构与恢复说明 | COMPLETED |
+| baseline_audit | Phase 0 既有验收证据审计 | COMPLETED |
+
+## 人工视觉审查
+
+`NEEDS_ARTIST_REVIEW` 适用于预览的构图、布光和美术呈现。自动检查覆盖解码、尺寸和像素内容。当前尚无人工审查记录。
