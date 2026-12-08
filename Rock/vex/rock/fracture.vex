@@ -13,19 +13,19 @@ foreach (int index; vector normal; normals)
     strongest = max(strongest, candidate);
 }
 
-float softness = lerp(0.035, 0.16, weathering);
+float softness = lerp(0.020, 0.105, weathering);
 float overlap = max(0.0, softness - (strongest - runner_up));
 float support = strongest + 0.25 * overlap * overlap / softness;
 vector position = direction / support;
 int seed = detail(0, "rock_seed");
 vector phase = rand(set(seed, 13, 71));
 vector sample_pos = position + phase * 7.0;
-float erosion = 0.10 * (float(noise(sample_pos * 3.7)) - 0.5);
-float grit = 0.029 * (float(noise(sample_pos * 25.0)) - 0.5);
+float erosion = 0.075 * (float(noise(sample_pos * 3.7)) - 0.5);
+float grit = 0.040 * (float(noise(sample_pos * 25.0)) - 0.5);
 float seam_noise = float(noise(sample_pos * 4.0)) - 0.5;
 float bedding = dot(position, set(-0.24, 0.92, 0.22)) + 0.13 * seam_noise;
-float seams = pow(0.5 + 0.5 * sin(23.0 * bedding + phase.x * 6.0), 5.0);
-position += direction * weathering * (erosion + grit - 0.028 * seams);
+float seams = pow(0.5 + 0.5 * sin(23.0 * bedding + phase.x * 6.0), 7.0);
+position += direction * weathering * (erosion + grit - 0.021 * seams);
 
 // Shear the silhouette before applying the editable axis ratios.
 position.x += 0.18 * position.y;

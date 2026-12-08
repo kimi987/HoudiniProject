@@ -22,11 +22,11 @@ RESOLUTION_RANGE = (8, 64)
 
 @dataclass(frozen=True)
 class RockSettings:
-    seed: int = 37
+    seed: int = 206
     size: float = 2.4
-    proportions: tuple[float, float, float] = (1.15, 0.77, 0.83)
-    planes: int = 21
-    weathering: float = 0.7
+    proportions: tuple[float, float, float] = (1.18, 0.75, 0.92)
+    planes: int = 16
+    weathering: float = 0.42
     resolution: int = 40
 
     def __post_init__(self) -> None:

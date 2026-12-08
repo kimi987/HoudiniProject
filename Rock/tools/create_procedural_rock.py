@@ -10,6 +10,7 @@ from create_sop_network import add_wrangle
 from houdini_common import HIP_SUFFIXES, format_json, new_output, run_cli, save_hip, set_sop_output
 from inspect_geometry import geometry_report
 from rock_geometry import VEX_DIR, RockSettings, build_rock_geometry
+from rock_studio import add_rock_studio
 
 
 def assign_stone_material(container: hou.ObjNode) -> None:
@@ -33,7 +34,9 @@ def build_rock_scene(settings: RockSettings) -> hou.SopNode:
     set_sop_output(output)
     output.setCurrent(True, clear_all_selected=True)
     container.layoutChildren()
+    add_rock_studio()
     container.setCurrent(True, clear_all_selected=True)
+    container.parent().layoutChildren()
     return output
 
 

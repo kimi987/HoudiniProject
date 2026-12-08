@@ -49,7 +49,7 @@
 | R2 | 岩石几何 | COMPLETED | 独立 VEX 在闭合三角基底上生成落地的多面体 | [验收证据](checkpoints/rock/evidence/phase-02.json) |
 | R3 | 可编辑参数和生成器 | COMPLETED | 种子、尺度、比例、主岩面数、风化有实际作用，独立 CLI 可生成新 HIP | [验收证据](checkpoints/rock/evidence/phase-03.json) |
 | R4 | 层理和材质 | COMPLETED | 验证顶点法线、变化的层理颜色及内置哑光岩石材质 | [验收证据](checkpoints/rock/evidence/phase-04.json) |
-| R5 | 摄影场景和预览 | NOT_STARTED | 内置相机、地面、灯光及 Karma CPU 完成实渲 | 待更新 |
+| R5 | 摄影场景和预览 | COMPLETED | 内置相机、地面、灯光及 Karma CPU 完成实渲 | [验收证据](checkpoints/rock/evidence/phase-05.json) |
 | R6 | 独立审核与多种子回归 | NOT_STARTED | 验证重算、变化、闭合拓扑、有限数值与参数边界 | 待更新 |
 | R7 | 文件保护与恢复 | NOT_STARTED | 独立重开与只读渲染成功，已有 HIP 路径拒绝覆盖 | 待更新 |
 | R8 | HIP 和预览交付 | NOT_STARTED | 成品和变体图可解码，检查点及报告哈希一致 | 待更新 |
@@ -59,4 +59,4 @@
 | --- | --- | --- |
 | Main | 几何、生成器、预览集成和交付 | IN_PROGRESS |
 | architecture | 岩石建模方案与验收条件 | COMPLETED |
-| baseline_audit | 原生布光和 Karma 参数探测 | IN_PROGRESS |
+| baseline_audit | 原生布光和 Karma 参数探测 | COMPLETED |

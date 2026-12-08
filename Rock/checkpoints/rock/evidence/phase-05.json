@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "default_seed": 206,
+  "renderer": "Karma CPU",
+  "lights": {
+    "cool_fill": "RectLight",
+    "studio_ambient": "DomeLight",
+    "warm_key": "RectLight"
+  },
+  "proof": [
+    640,
+    480
+  ],
+  "center_rgba": [
+    94,
+    81,
+    69,
+    255
+  ],
+  "corner_rgba": [
+    23,
+    27,
+    32,
+    255
+  ],
+  "hip_sha256": "ad5357f327254ca6f97e361cfa42b2c966fc2ee70ff8c116ed9e79309a1ba6fd",
+  "create_stdout": "{\r\n  \"node\": \"/obj/procedural_rock/OUT_ROCK\",\r\n  \"node_type\": \"Sop/null\",\r\n  \"point_count\": 14709,\r\n  \"primitive_count\": 28956,\r\n  \"vertex_count\": 87326,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.2000000476837158,\r\n      0.0,\r\n      -0.8845874667167664\r\n    ],\r\n    \"max\": [\r\n      1.2000000476837158,\r\n      1.176340103149414,\r\n      0.8845874667167664\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"rest\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"primitive\": [],\r\n    \"detail\": [\r\n      {\r\n        \"name\": \"rock_seed\",\r\n        \"type\": \"Int\",\r\n        \"size\": 1,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"support_normals\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": true\r\n      },\r\n      {\r\n        \"name\": \"support_offsets\",\r\n        \"type\": \"Float\",\r\n        \"size\": 1,\r\n        \"array\": true\r\n      }\r\n    ]\r\n  },\r\n  \"warnings\": [],\r\n  \"settings\": {\r\n    \"seed\": 206,\r\n    \"size\": 2.4,\r\n    \"proportions\": [\r\n      1.18,\r\n      0.75,\r\n      0.92\r\n    ],\r\n    \"planes\": 16,\r\n    \"weathering\": 0.42,\r\n    \"resolution\": 40\r\n  },\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\rock-studio\\\\proof-b\\\\candidate.hip\"\r\n}\r\n",
+  "render_stdout": "20:19:20  rop_usdrender frame 1\nSaved 640x480 rock preview to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-studio\\proof-b\\candidate.png\r\n",
+  "render_stderr": "",
+  "refinement": "Compared seed 37 and 206 after reducing rounding and softening the dark side with frontal fill. Seed 206 gives the selected asymmetrical silhouette. Final geometry is revalidated in R6."
+}
