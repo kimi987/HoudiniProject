@@ -44,3 +44,17 @@ pwsh -NoProfile -File .\tools\Invoke-Hython.ps1 render_preview.py --hip "$out\te
 ```
 
 维护时先在目标版本探测环境，再验证受影响的工具入口，最后运行完整测试。失败时从 `result.json` 找到命令和对应日志。无法运行的渲染器或部署环境在测试记录中单独标明。
+
+## 阶段验收和恢复
+
+在 Rock 根目录运行 `python -B tools/check_phase.py` 查找最早待恢复的阶段。指定阶段号可验证对应的保存证据，例如 `python -B tools/check_phase.py 7`。这个入口读取回归产物和 Git 提交，每次调用都可复核已保存的证据。
+
+| 需要重新验证的范围 | 命令 |
+| --- | --- |
+| 从既有提交恢复检查点 | `pwsh -NoProfile -File .\tools\Test-CheckpointRestore.ps1 -Commit <提交哈希>` |
+| Grid 与 Wrangle CLI | `pwsh -NoProfile -File .\tools\Invoke-Hython.ps1 check_cli_geometry.py` |
+| 空 SOP、路径和输入保护 | `pwsh -NoProfile -File .\tools\Invoke-Hython.ps1 check_cli_io.py` |
+| 失败重试和并发发布 | `pwsh -NoProfile -File .\tools\Invoke-Hython.ps1 check_retry_and_publish.py` |
+| 缓存 PNG 技术指标 | `pwsh -NoProfile -File .\tools\Invoke-Hython.ps1 check_preview_delivery.py` |
+
+阶段证据与检查点路径见 [项目状态](../PROJECT_STATUS.md)，验收结果见 [测试报告](../TEST_REPORT.md)。

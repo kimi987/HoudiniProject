@@ -1,0 +1,56 @@
+{
+  "phase_commits": {
+    "0": "c31f5875c2cccf6be398ff05e5db225bac4e71b6",
+    "1": "fc0868119ab9eca970bb058ea0b1562a721e0b8a",
+    "2": "aeec02dc997fec9dd8e0d7167c7a6a9a16378d8a",
+    "3": "47049f5a0d801127c262d232064cb7fea0990085",
+    "4": "68d9ebce7873525abbbdf9e262f7b760f004cb13",
+    "5": "4a9c98cce1ce2ab337e771d5f9655e9362bae64f",
+    "6": "8349829097503796c571333f752d88e40b5c3c02",
+    "7": "65b75d28b5d36222b8086d3f0393df55aeb368b4",
+    "8": "7aeb563e68e955b944a4f3c01748f681bb6c518d"
+  },
+  "checkpoint_sha256": {
+    "terrain.hip": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+    "geometry.json": "6c7a456b04e85b77f8d37bc3f4d9406effcb2963f3b98ae73ede14d97e48bfd4",
+    "preview.png": "3285af095a4e4944ed7c67a6a4408923918e46bdacb81095cef0ab6520e048d3"
+  },
+  "scope": "Rock/",
+  "artist_review": "NEEDS_ARTIST_REVIEW",
+  "status": "passed",
+  "python_parsed": [
+    "tools/check_cli_geometry.py",
+    "tools/check_cli_io.py",
+    "tools/check_environment.py",
+    "tools/check_phase.py",
+    "tools/check_preview_delivery.py",
+    "tools/check_retry_and_publish.py",
+    "tools/create_sop_network.py",
+    "tools/create_test_hip.py",
+    "tools/execute_vex.py",
+    "tools/export_geometry_report.py",
+    "tools/houdini_common.py",
+    "tools/inspect_geometry.py",
+    "tools/render_preview.py",
+    "tools/run_smoke_test.py",
+    "tools/verify_test_hip.py"
+  ],
+  "markdown_checked": [
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    "docs/automation-testing.md",
+    "docs/environment-report.md",
+    "docs/houdini-20.5-api.md",
+    "docs/python-style.md",
+    "docs/vex-style.md",
+    "PROJECT_STATUS.md",
+    "TEST_REPORT.md"
+  ],
+  "powershell_parsed": [
+    "tools/Invoke-Hython.ps1",
+    "tools/Test-CheckpointRestore.ps1"
+  ],
+  "independent_git_audit": "Architecture agent verified all phase 0–8 commit scopes and SHA-256 of committed HIP without rerunning accepted Houdini tests.",
+  "initial_failure": "Traceback (most recent call last):\r\n  File \"<string>\", line 15, in <module>\r\n    report = audit_delivery()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\check_phase.py\", line 185, in audit_delivery\r\n    git_output(\"diff\", \"--check\", base, \"HEAD\", \"--\", \".\")\r\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\check_phase.py\", line 55, in git_output\r\n    return git_bytes(*arguments).decode(\"utf-8\", errors=\"replace\").rstrip()\r\n           ~~~~~~~~~^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\check_phase.py\", line 50, in git_bytes\r\n    raise RuntimeError(f\"Git {arguments} exited {result.returncode}\\n{details}\")\r\nRuntimeError: Git ('diff', '--check', '0ebbdbcb42ff236deaed34e33d5efbad7c44a263', 'HEAD', '--', '.') exited 2\r\nRock/checkpoints/sha256.json:1: trailing whitespace.\r\n+{\r\n\r\nRock/checkpoints/sha256.json:2: trailing whitespace.\r\n+  \"terrain.hip\": \"ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216\",\r\n\r\nRock/checkpoints/sha256.json:3: trailing whitespace.\r\n+  \"geometry.json\": \"6c7a456b04e85b77f8d37bc3f4d9406effcb2963f3b98ae73ede14d97e48bfd4\",\r\n\r\nRock/checkpoints/sha256.json:4: trailing whitespace.\r\n+  \"preview.png\": \"3285af095a4e4944ed7c67a6a4408923918e46bdacb81095cef0ab6520e048d3\"\r\n\r\nRock/checkpoints/sha256.json:5: trailing whitespace.\r\n+}\r\n\r\n\r\n",
+  "correction": "Normalize the JSON checksum manifest to LF and audit the working delivery candidate before commit. All artifact hashes are unchanged."
+}

@@ -1,5 +1,4 @@
 /checkpoints/**/*.json -filter diff merge text eol=lf
 /checkpoints/terrain.hip binary -filter
 /checkpoints/geometry.json -text
-/checkpoints/sha256.json -text
 /checkpoints/preview.png binary -filter

@@ -108,3 +108,10 @@ Use reasoning depth proportional to uncertainty, complexity, and risk.
   ```
 
 - 详细约定见 [Python 编码规范](docs/python-style.md)、[VEX 编码规范](docs/vex-style.md)、[Houdini 20.5.487 API 使用规范](docs/houdini-20.5-api.md)和[自动化测试规范](docs/automation-testing.md)。
+
+## 连续执行与恢复
+
+- 按 [PROJECT_STATUS.md](PROJECT_STATUS.md) 的 Phase 0–9 连续执行。每阶段验证后保存代码、测试结果、HIP 检查点和需要的缓存，提交该阶段的 Rock 路径，随后继续下一阶段。
+- 中断恢复依次读取本文件、[PROJECT_STATUS.md](PROJECT_STATUS.md)、[ARCHITECTURE.md](ARCHITECTURE.md) 和 [TEST_REPORT.md](TEST_REPORT.md)。`python -B tools/check_phase.py` 核对 Git、检查点和证据并指出应继续的阶段。已通过的测试在依赖发生变化或证据失效时才重跑。
+- 把独立工作分配给对应 Agent，保持范围清晰，并由 Main 记录状态和集成。未解决的阻塞要记录原因、尝试和下一步，保留已通过的结果。
+- 构图、布光和材质的艺术判断使用 `NEEDS_ARTIST_REVIEW` 单独记录。

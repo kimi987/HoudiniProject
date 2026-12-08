@@ -43,11 +43,16 @@ def load_status() -> dict[int, str]:
     return phases
 
 
-def git_output(*arguments: str) -> str:
-    result = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
+def git_bytes(*arguments: str) -> bytes:
+    result = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True)
     if result.returncode:
-        raise RuntimeError(f"Git {arguments} exited {result.returncode}\n{result.stdout}{result.stderr}")
-    return result.stdout.rstrip()
+        details = (result.stdout + result.stderr).decode("utf-8", errors="replace")
+        raise RuntimeError(f"Git {arguments} exited {result.returncode}\n{details}")
+    return result.stdout
+
+
+def git_output(*arguments: str) -> str:
+    return git_bytes(*arguments).decode("utf-8", errors="replace").rstrip()
 
 
 def committed_phases() -> dict[int, str]:
@@ -144,17 +149,50 @@ def check_new_tests(phase: int) -> None:
     checks = report["checks"]
     require(set(checks) == NEW_TESTS[phase] and all(value is True for value in checks.values()),
             f"Phase {phase} required checks did not pass: {checks}")
-    require(report["checkpoint_sha256"] == checkpoint_hashes()["terrain.hip"], "Tested HIP differs from checkpoint")
+    manifest = checkpoint_hashes()
+    require(report["checkpoint_sha256"] == manifest["terrain.hip"], "Tested HIP differs from checkpoint")
     if phase == 8:
         require(report["artist_review"] == "NEEDS_ARTIST_REVIEW", "Missing separate artist review status")
+        require(report["preview_sha256"] == manifest["preview.png"] and report["launcher"]["exit_code"] == 0,
+                "PNG checked by the preview tool differs from the versioned cache")
+
+
+def check_commit_scope(commit: str, prefix: str) -> None:
+    paths = git_output("diff-tree", "--root", "--no-commit-id", "--name-only", "-r", commit).splitlines()
+    require(paths and all(path.startswith(prefix) for path in paths), f"Out-of-scope changes in {commit}: {paths}")
+
+
+def audit_delivery() -> dict:
+    phases = load_status()
+    commits = committed_phases()
+    prefix = git_output("rev-parse", "--show-prefix")
+    require(prefix == "Rock/", f"Expected the Rock project in the parent Git repository, got {prefix!r}")
+    for phase in range(9):
+        require(phases[phase] == "COMPLETED" and phase in commits, f"Phase {phase} has no completed commit")
+        check_phase(phase)
+        check_commit_scope(commits[phase], prefix)
+        record = f"phase-{phase:02}.json"
+        committed = git_bytes("cat-file", "blob", f"HEAD:{prefix}checkpoints/evidence/{record}")
+        require(json.loads(committed.decode("utf-8-sig")) == read_json(EVIDENCE / record),
+                f"Committed evidence differs from the working file: {record}")
+
+    manifest = checkpoint_hashes()
+    committed_manifest = git_bytes("cat-file", "blob", f"HEAD:{prefix}checkpoints/sha256.json")
+    require(json.loads(committed_manifest.decode("utf-8-sig")) == manifest, "Committed checkpoint manifest differs")
+    for name, expected in manifest.items():
+        content = git_bytes("cat-file", "blob", f"HEAD:{prefix}checkpoints/{name}")
+        require(hashlib.sha256(content).hexdigest() == expected, f"Committed checkpoint differs: {name}")
+
+    base = read_json(EVIDENCE / "phase-00.json")["source_commit"]
+    git_output("diff", "--check", base, "--", ".")
+    require("NEEDS_ARTIST_REVIEW" in STATUS.read_text(encoding="utf-8"), "Artist review must remain separately listed")
+    return {"phase_commits": {phase: commits[phase] for phase in range(9)}, "checkpoint_sha256": manifest,
+            "scope": prefix, "artist_review": "NEEDS_ARTIST_REVIEW"}
 
 
 def check_phase(phase: int) -> None:
     if phase == 9:
-        phases = load_status()
-        for index in range(9):
-            require(phases[index] == "COMPLETED", f"Phase {index} is not complete")
-            check_phase(index)
+        audit_delivery()
     elif phase >= 5:
         check_new_tests(phase)
     else:
@@ -172,6 +210,11 @@ def resume_project() -> None:
     for phase in range(10 if pending is None else pending):
         check_phase(phase)
     if pending is None:
+        check_commit_scope(commits[9], git_output("rev-parse", "--show-prefix"))
+        final_report = read_json(EVIDENCE / "phase-09.json")
+        require(final_report["status"] == "passed", "Final audit receipt is incomplete")
+        committed = git_bytes("cat-file", "blob", f"{commits[9]}:Rock/checkpoints/evidence/phase-09.json")
+        require(json.loads(committed.decode("utf-8-sig")) == final_report, "Final audit receipt differs from Git")
         print("Phases 0–9 complete; saved evidence verified")
     elif phases[pending] == "COMPLETED":
         check_phase(pending)

@@ -40,6 +40,10 @@
 
 已提交 PNG 可解码为 640×480。按 alpha ≥128 计前景覆盖 13.39%，前景暖色像素 49.74%、冷色像素 36.77%。实际 PNG 与提交对象的 SHA-256 一致。构图、布光和美术呈现另列为 NEEDS_ARTIST_REVIEW。[像素计数、阈值与日志](checkpoints/evidence/phase-08.json) · [待审预览](checkpoints/preview.png)
 
+## Phase 9
+
+审计 Phase 0–8 的逐阶段提交、Git 对象与工作区证据的一致性，并核对 HIP、JSON、PNG 的 SHA-256。静态检查通过 15 个 Python 文件、2 个 PowerShell 文件和 9 份 Markdown 的本地链接。首次 Git 空白检查检出哈希清单的 CRLF，统一为 LF 后复验通过。构图、布光和美术呈现仍为 NEEDS_ARTIST_REVIEW。[最终验收与诊断](checkpoints/evidence/phase-09.json)
+
 ## 视觉审查
 
 `NEEDS_ARTIST_REVIEW`。构图、布光和美术呈现需要单独人工判断，自动检查以几何契约和 PNG 像素证据为准。
