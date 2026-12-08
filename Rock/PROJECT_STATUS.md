@@ -52,7 +52,7 @@
 | R5 | 摄影场景和预览 | COMPLETED | 内置相机、地面、灯光及 Karma CPU 完成实渲 | [验收证据](checkpoints/rock/evidence/phase-05.json) |
 | R6 | 独立审核与多种子回归 | COMPLETED | 验证重算、变化、闭合拓扑、有限数值与参数边界 | [验收证据](checkpoints/rock/evidence/phase-06.json) |
 | R7 | 文件保护与恢复 | COMPLETED | 独立重开与只读渲染成功，已有 HIP 路径拒绝覆盖 | [验收证据](checkpoints/rock/evidence/phase-07.json) |
-| R8 | HIP 和预览交付 | NOT_STARTED | 成品和变体图可解码，检查点及报告哈希一致 | 待更新 |
+| R8 | HIP 和预览交付 | COMPLETED | 成品和变体图可解码，检查点及报告哈希一致 | [验收证据](checkpoints/rock/evidence/phase-08.json) |
 | R9 | 最终交付审计 | NOT_STARTED | 源码、文档与证据一致，Git 变更仅涉及 Rock | 待更新 |
 
 | Agent | 任务 | 状态 |
@@ -62,3 +62,5 @@
 | baseline_audit | 原生布光和 Karma 参数探测 | COMPLETED |
 | architecture | R6 独立代码审核 | COMPLETED |
 | baseline_audit | R6 自定义种子与比例验收 | COMPLETED |
+
+程序化岩石的构图、布光和材质呈现为 **NEEDS_ARTIST_REVIEW**。[主图及交付 HIP](checkpoints/rock/preview.png) · [岩石 HIP](checkpoints/rock/procedural_rock.hip)

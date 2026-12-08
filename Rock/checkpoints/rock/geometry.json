@@ -1,0 +1,71 @@
+{
+  "node": "/obj/procedural_rock/OUT_ROCK",
+  "node_type": "Sop/null",
+  "point_count": 14709,
+  "primitive_count": 28956,
+  "vertex_count": 87326,
+  "bounds": {
+    "min": [
+      -1.2000000476837158,
+      0.0,
+      -0.8845874667167664
+    ],
+    "max": [
+      1.2000000476837158,
+      1.176340103149414,
+      0.8845874667167664
+    ]
+  },
+  "attributes": {
+    "point": [
+      {
+        "name": "Cd",
+        "type": "Float",
+        "size": 3,
+        "array": false
+      },
+      {
+        "name": "P",
+        "type": "Float",
+        "size": 3,
+        "array": false
+      },
+      {
+        "name": "rest",
+        "type": "Float",
+        "size": 3,
+        "array": false
+      }
+    ],
+    "vertex": [
+      {
+        "name": "N",
+        "type": "Float",
+        "size": 3,
+        "array": false
+      }
+    ],
+    "primitive": [],
+    "detail": [
+      {
+        "name": "rock_seed",
+        "type": "Int",
+        "size": 1,
+        "array": false
+      },
+      {
+        "name": "support_normals",
+        "type": "Float",
+        "size": 3,
+        "array": true
+      },
+      {
+        "name": "support_offsets",
+        "type": "Float",
+        "size": 1,
+        "array": true
+      }
+    ]
+  },
+  "warnings": []
+}

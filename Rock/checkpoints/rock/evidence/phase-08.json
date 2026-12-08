@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "manifest": {
+    "procedural_rock.hip": "f1093c6cbcdaabe414030fc74a15f53ed9df6249183c10739cd9c2277a9a3f53",
+    "geometry.json": "1e25a2da710c2e33f81929f5aee4197f334fc4fd1b30f87fbb854fb921a6cb89",
+    "preview.png": "52e9912755202d1dc9a873d8a9f640e1c3b1d86bdab5352ce933d1872f3096aa",
+    "preview_seed_37.png": "dfa9cb28b8d8a5a88e2157cf51ec9baa5d9cf7951cc0a8d76d8657cfbbf3d881",
+    "preview_seed_81.png": "cb763b91d47d692ecee90d9fec44311f7ea459db70c663d8859f4239dff27591"
+  },
+  "shots": [
+    {
+      "file": "preview.png",
+      "seed": 206,
+      "dimensions": [
+        960,
+        720
+      ],
+      "center_rgba": [
+        95,
+        81,
+        69,
+        255
+      ],
+      "corner_rgba": [
+        24,
+        27,
+        32,
+        255
+      ]
+    },
+    {
+      "file": "preview_seed_37.png",
+      "seed": 37,
+      "dimensions": [
+        640,
+        480
+      ],
+      "center_rgba": [
+        144,
+        120,
+        94,
+        255
+      ],
+      "corner_rgba": [
+        22,
+        26,
+        31,
+        255
+      ]
+    },
+    {
+      "file": "preview_seed_81.png",
+      "seed": 81,
+      "dimensions": [
+        640,
+        480
+      ],
+      "center_rgba": [
+        115,
+        97,
+        79,
+        255
+      ],
+      "corner_rgba": [
+        22,
+        26,
+        31,
+        255
+      ]
+    }
+  ],
+  "variant_mean_rgb_difference": 11.52907986111111,
+  "points": 14709,
+  "primitives": 28956,
+  "artist_review": "NEEDS_ARTIST_REVIEW",
+  "commands": {
+    "hero": {
+      "stdout": "20:28:43  rop_usdrender frame 1\nSaved 960x720 rock preview to D:\\Learn\\HoudiniProject\\Rock\\checkpoints\\rock\\preview.png\r\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "seed-37": {
+      "stdout": "20:28:42  rop_usdrender frame 1\nSaved 640x480 rock preview to D:\\Learn\\HoudiniProject\\Rock\\checkpoints\\rock\\preview_seed_37.png\r\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "seed-81": {
+      "stdout": "20:28:43  rop_usdrender frame 1\nSaved 640x480 rock preview to D:\\Learn\\HoudiniProject\\Rock\\checkpoints\\rock\\preview_seed_81.png\r\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    "geometry": {
+      "stdout": "Saved geometry report to D:\\Learn\\HoudiniProject\\Rock\\checkpoints\\rock\\geometry.json\r\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  }
+}
