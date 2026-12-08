@@ -1,5 +1,7 @@
 """Add a native, size-responsive Karma CPU studio to the rock scene."""
 
+import math
+
 import hou
 
 from houdini_common import set_menu_choice, set_sop_output
@@ -10,6 +12,8 @@ ROCK_RENDER = "/out/rock_preview"
 PREVIEW_WIDTH = 960
 PREVIEW_HEIGHT = 720
 PREVIEW_SAMPLES = 48
+CAMERA_OFFSET = (1.07, 0.70, 1.41)
+TARGET_HEIGHT = 0.46
 
 
 def set_expression(node: hou.Node, name: str, expression: str) -> None:
@@ -23,6 +27,21 @@ def set_studio_position(
     set_expression(node, "tx", f"{x} * ({span})")
     set_expression(node, "ty", f"({center_y}) + {y} * ({span})")
     set_expression(node, "tz", f"{z} * ({span})")
+
+
+def fit_orthographic_frame(camera: hou.ObjNode, width: str, height: str, depth: str, span: str) -> None:
+    x, y, z = CAMERA_OFFSET
+    horizontal = math.hypot(x, z)
+    distance = math.hypot(x, y, z)
+    # Project the enclosing box into the fixed camera basis. The vertical
+    # bound includes the camera target's offset below the box center.
+    horizontal_bound = f"{z / horizontal} * {width} + {x / horizontal} * {depth}"
+    height_factor = (horizontal / distance) * (1.0 + 2.0 * abs(TARGET_HEIGHT - 0.5))
+    vertical_bound = (f"{height_factor} * {height} + {y / distance} * "
+                      f"({x / horizontal} * {width} + {z / horizontal} * {depth})")
+    set_expression(camera, "orthowidth", f'1.17 * max({horizontal_bound}, ch("resx") / ch("resy") * ({vertical_bound}))')
+    set_expression(camera, "near", f"0.01 * ({span})")
+    set_expression(camera, "far", f"90.0 * ({span})")
 
 
 def add_area_light(
@@ -74,13 +93,13 @@ def add_rock_studio() -> hou.RopNode:
     floor = add_studio_floor(objects, span)
 
     target = objects.createNode("null", "rock_camera_target", exact_type_name=True)
-    set_expression(target, "ty", f"0.46 * {height}")
+    set_expression(target, "ty", f"{TARGET_HEIGHT} * {height}")
     camera = objects.createNode("cam", "rock_camera", exact_type_name=True)
-    set_studio_position(camera, f'ch("{target.path()}/ty")', span, (1.07, 0.70, 1.41))
+    set_studio_position(camera, f'ch("{target.path()}/ty")', span, CAMERA_OFFSET)
     camera.parm("lookatpath").set(target.path())
     set_menu_choice(camera, "projection", "ortho")
     camera.parmTuple("res").set((PREVIEW_WIDTH, PREVIEW_HEIGHT))
-    set_expression(camera, "orthowidth", f'max(1.04, 0.82 * ch("resx") / ch("resy")) * ({span})')
+    fit_orthographic_frame(camera, width, height, depth, span)
 
     key = add_area_light(objects, "warm_key", target, span, (-0.59, 1.04, 0.74), (0.71, 0.48), (1.0, 0.83, 0.67), 2.85)
     fill = add_area_light(objects, "cool_fill", target, span, (1.03, 0.52, 0.59), (1.02, 0.75), (0.66, 0.81, 1.0), 1.60)
@@ -97,5 +116,5 @@ def add_rock_studio() -> hou.RopNode:
     set_expression(render, "resolutionx", f'ch("{ROCK_CAMERA}/resx")')
     set_expression(render, "resolutiony", f'ch("{ROCK_CAMERA}/resy")')
     render.parm("pathtracedsamples").set(PREVIEW_SAMPLES)
-    render.parm("picture").set("$HIP/render/rock_preview.png")
+    render.parm("picture").set("$HIP/render/${HIPNAME}_preview.$F4.png")
     return render

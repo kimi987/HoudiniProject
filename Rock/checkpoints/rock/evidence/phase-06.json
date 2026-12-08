@@ -1,0 +1,355 @@
+{
+  "status": "passed",
+  "hip_sha256": "ad5357f327254ca6f97e361cfa42b2c966fc2ee70ff8c116ed9e79309a1ba6fd",
+  "saved": {
+    "settings": {
+      "seed": 206,
+      "size": 2.4,
+      "proportions": [
+        1.18,
+        0.75,
+        0.92
+      ],
+      "planes": 16,
+      "weathering": 0.42,
+      "resolution": 40
+    },
+    "points": 14709,
+    "primitives": 28956,
+    "edges": 43663,
+    "dimensions": [
+      2.4000000953674316,
+      1.176340103149414,
+      1.7691749334335327
+    ],
+    "volume": 2.685830666601703,
+    "base_area": 0.9803104996681213,
+    "mesh_sha256": "15174d4f65e4191dc4b29482e7d43d3eb4840408f6357533869157bc91d58352"
+  },
+  "rebuilt": {
+    "settings": {
+      "seed": 206,
+      "size": 2.4,
+      "proportions": [
+        1.18,
+        0.75,
+        0.92
+      ],
+      "planes": 16,
+      "weathering": 0.42,
+      "resolution": 40
+    },
+    "points": 14709,
+    "primitives": 28956,
+    "edges": 43663,
+    "dimensions": [
+      2.4000000953674316,
+      1.176340103149414,
+      1.7691749334335327
+    ],
+    "volume": 2.685830666601703,
+    "base_area": 0.9803104996681213,
+    "mesh_sha256": "15174d4f65e4191dc4b29482e7d43d3eb4840408f6357533869157bc91d58352",
+    "camera_resolutions": [
+      [
+        960,
+        720
+      ],
+      [
+        480,
+        960
+      ],
+      [
+        1600,
+        600
+      ]
+    ]
+  },
+  "seed_variants": [
+    {
+      "settings": {
+        "seed": 0,
+        "size": 2.4,
+        "proportions": [
+          1.18,
+          0.75,
+          0.92
+        ],
+        "planes": 16,
+        "weathering": 0.42,
+        "resolution": 40
+      },
+      "points": 14459,
+      "primitives": 28436,
+      "edges": 42893,
+      "dimensions": [
+        2.4000000953674316,
+        1.2817082405090332,
+        1.9295473098754883
+      ],
+      "volume": 3.0842413080257702,
+      "base_area": 1.2612910270690918,
+      "mesh_sha256": "cc7c7e726498937cf904783c10f930137db0421829fdc4b7af95e35ebe5f6280"
+    },
+    {
+      "settings": {
+        "seed": 37,
+        "size": 2.4,
+        "proportions": [
+          1.18,
+          0.75,
+          0.92
+        ],
+        "planes": 16,
+        "weathering": 0.42,
+        "resolution": 40
+      },
+      "points": 14977,
+      "primitives": 29520,
+      "edges": 44495,
+      "dimensions": [
+        2.4000000953674316,
+        1.3706398010253906,
+        2.13680100440979
+      ],
+      "volume": 3.8615303244549306,
+      "base_area": 1.0623869895935059,
+      "mesh_sha256": "b8692f4e546dbdf36d763306b986b41bb0be502b4b2a04653eabbce4bc8a289a"
+    },
+    {
+      "settings": {
+        "seed": 81,
+        "size": 2.4,
+        "proportions": [
+          1.18,
+          0.75,
+          0.92
+        ],
+        "planes": 16,
+        "weathering": 0.42,
+        "resolution": 40
+      },
+      "points": 14788,
+      "primitives": 29121,
+      "edges": 43907,
+      "dimensions": [
+        2.4000000953674316,
+        1.347615361213684,
+        1.7458504438400269
+      ],
+      "volume": 3.072679543128003,
+      "base_area": 1.2543649673461914,
+      "mesh_sha256": "5c04e830f97843f7e77af348995e482dfeecd20b4975f7c240a825355f0b32a5"
+    },
+    {
+      "settings": {
+        "seed": 65535,
+        "size": 2.4,
+        "proportions": [
+          1.18,
+          0.75,
+          0.92
+        ],
+        "planes": 16,
+        "weathering": 0.42,
+        "resolution": 40
+      },
+      "points": 14886,
+      "primitives": 29312,
+      "edges": 44196,
+      "dimensions": [
+        2.4000000953674316,
+        1.2594505548477173,
+        1.723607063293457
+      ],
+      "volume": 2.609916112008654,
+      "base_area": 0.8556565642356873,
+      "mesh_sha256": "6235ad252804bb480c5436226c71864f580d20996f29da1e3bc08aefd55b9ce9"
+    }
+  ],
+  "parameter_boundaries": [
+    {
+      "settings": {
+        "seed": 0,
+        "size": 0.05,
+        "proportions": [
+          1.8,
+          0.3,
+          0.3
+        ],
+        "planes": 10,
+        "weathering": 0.0,
+        "resolution": 8
+      },
+      "points": 600,
+      "primitives": 1088,
+      "edges": 1686,
+      "dimensions": [
+        0.05000000074505806,
+        0.006381656043231487,
+        0.008706054650247097
+      ],
+      "volume": 1.4947650927754234E-06,
+      "base_area": 0.00020361097995191813,
+      "mesh_sha256": "951f3aa28b45fc50c54231a16952a161cb954fcbbd3499503e5a5b3fd40854c2",
+      "camera_resolutions": [
+        [
+          960,
+          720
+        ],
+        [
+          480,
+          960
+        ],
+        [
+          1600,
+          600
+        ]
+      ]
+    },
+    {
+      "settings": {
+        "seed": 65535,
+        "size": 100.0,
+        "proportions": [
+          0.3,
+          1.8,
+          0.3
+        ],
+        "planes": 40,
+        "weathering": 1.0,
+        "resolution": 64
+      },
+      "points": 36852,
+      "primitives": 72915,
+      "edges": 109765,
+      "dimensions": [
+        100.0,
+        493.99359130859375,
+        99.19425201416016
+      ],
+      "volume": 2255879.7028604443,
+      "base_area": 2354.71142578125,
+      "mesh_sha256": "846f6408b28bb8fae04991e386443aa87d212c63fc2fa1ddd80b63fd3eeb7b60",
+      "camera_resolutions": [
+        [
+          960,
+          720
+        ],
+        [
+          480,
+          960
+        ],
+        [
+          1600,
+          600
+        ]
+      ]
+    }
+  ],
+  "independent_qa": {
+    "status": "passed",
+    "run_directory": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-qa-independent\\qa-4diz1rs4",
+    "protected_sha256": {
+      "artifacts/rock-studio/proof-a/candidate.hip": "8a9023eee45ce0c9f9a159c92261051086cd0664916550eb1457f2edb429b0c0",
+      "artifacts/rock-studio/proof-a/candidate.png": "0c19404a42898af99762b2e1d182d0a827ecc8d9ffe53cf58ac174f2acd3f07d",
+      "artifacts/rock-studio/proof-b/candidate.hip": "ad5357f327254ca6f97e361cfa42b2c966fc2ee70ff8c116ed9e79309a1ba6fd",
+      "artifacts/rock-studio/proof-b/candidate.png": "0b53b33dd175865b1f87762c8c3e2185b2fe0fab9e32b27db60efb5e0db0025c",
+      "checkpoints/terrain.hip": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+      "tools/check_cli_geometry.py": "074605a8c01ba521bcb0284a5c96f7de17a673d99faaeca6a5dad6d47004f2eb",
+      "tools/check_cli_io.py": "e5627075073a4c52db9235f74c76b2436383742e973ed6660f587af3f14e19d2",
+      "tools/check_environment.py": "c76ad43ccf44fe136c58adbc9ce1e22c6c2dd2f9721d616294d1025755dc87f1",
+      "tools/check_phase.py": "d2cd38fcf309c9390acdc34d4788f13c9ac0c4f1fbe810cf9f8a8c430bb9a0b0",
+      "tools/check_preview_delivery.py": "94b3b9e229b3ca94f570b4d5548d95bd9ca503995dbd53bc079fc233aaaa741a",
+      "tools/check_retry_and_publish.py": "e6f813cf55fad5e0a3ae53e6a07870e3d2c4c169feebbd9f9aa6a1ec391673ac",
+      "tools/create_procedural_rock.py": "80c7ea3531eeb6a0d3ac609bab88a9170483c3c1412141870b68fa3908c29221",
+      "tools/create_sop_network.py": "5bbf74c5c40380b570607a88657af3dca6092f0874b4fbfb39e14b8467132693",
+      "tools/create_test_hip.py": "92aa45efb24e06a5591641c94413d76f5a3e9e2f6689ab14fb51844c8368d1d5",
+      "tools/execute_vex.py": "df820fad20145401fc4251cb2713323f0abd977c5a6060c771b34a7d43341e26",
+      "tools/export_geometry_report.py": "1f4b2b1b5ae1b3f208670c8346a9d592e04f220feb1b4b347d610e8789be9fb3",
+      "tools/houdini_common.py": "bb86f3c9ac99e7ad17eff14f3aad66f919934c9a3fd742c0cca431d93cae2685",
+      "tools/inspect_geometry.py": "e96b53edddbbca4411a0a42023b19a1e76d5c7db42306b53cfd1e13570747ad5",
+      "tools/Invoke-Hython.ps1": "a6f72c8c4e8fdbcb41bb653c7005cb636ddb7781fd3e9c688f229cec6810e650",
+      "tools/render_preview.py": "c13159a1ae7caaca64cc4c7edf5e257b30b347f9c9a4f73f680b1cf7714d6a49",
+      "tools/render_procedural_rock.py": "8a472bb06145309ea652132fe4bb83f29aaec50e2c318a2c3c199ee4044426a8",
+      "tools/rock_geometry.py": "36e70660b01aee458ba633193d32a013ebbf9853a78c1955457d20772ec6af4a",
+      "tools/rock_studio.py": "7895cd95fccb709b09a7809681616b9c5efe8ef1c12f6ee13e9579fb843c3cea",
+      "tools/run_smoke_test.py": "7feed10cfca6e648567fff2f89f15fb7720b1448831778bba61f399f9719465a",
+      "tools/verify_procedural_rock.py": "e8d4e18d7a4c1c71db89053cd8a6ecb16bbfa461d94826c86c51143e317c8155",
+      "tools/verify_test_hip.py": "6074a31ca8ca70c0173226f6b12d71602a2b7b6c61686cad54c37e34df0c1297",
+      "vex/rock/fit_bounds.vex": "fcd97c0bb26a7d79393dea790afcaf049c9720d0070aea634943462cca19265a",
+      "vex/rock/fracture.vex": "6213a55f3f3abcb69655d5989d177cc2e7531999e11cc551f47f077d980a8c50",
+      "vex/rock/stone_color.vex": "50d23922d520266cb54c79f4698b35e10eb76ab06d15de68531da1bfc211592f",
+      "vex/rock/support_planes.vex": "512cf75b1e0c90dfae4021b2520cd863efdcbc3f2ce4a96b3ab55ca794e609f4"
+    },
+    "cases": [
+      {
+        "hip_sha256": "8e441c51eea70d6881c1ebb2ec334a818521f90fe5c5cc6fd54161d6c3d0d4e6",
+        "bounds": {
+          "min": [
+            -0.8749999403953552,
+            0.0,
+            -0.5586839318275452
+          ],
+          "max": [
+            0.8749999403953552,
+            0.5658637285232544,
+            0.5586839318275452
+          ]
+        },
+        "point_sha256": "c854edc46e6c81a801becad64f2c60999eebe9507e842ab3b1bbc1ab06e73bd3",
+        "longest_horizontal": 1.7499998807907104,
+        "ground_y": 0.0,
+        "width_exact": false,
+        "width_absolute_error": 1.1920928955078125E-07,
+        "point_count": 15372,
+        "primitive_count": 30344,
+        "seed": 321,
+        "ratios": [
+          1.4,
+          0.52,
+          1.0
+        ],
+        "create_exit_code": 0,
+        "reopen_exit_code": 0,
+        "hip": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-qa-independent\\qa-x8gdvepm\\seed-321\\custom.hip"
+      },
+      {
+        "hip_sha256": "3346dd3b9d65c02d561f04d8906dfedc3c3fab9a017e93480e28d3ba3c79cdbd",
+        "bounds": {
+          "min": [
+            -0.875,
+            0.0,
+            -0.6002158522605896
+          ],
+          "max": [
+            0.875,
+            0.574459969997406,
+            0.6002158522605896
+          ]
+        },
+        "point_sha256": "4a4bbdca64336427d178c5f9711042c1b9c8a2d18c7e44adf3243f146d11866c",
+        "longest_horizontal": 1.75,
+        "ground_y": 0.0,
+        "point_count": 14563,
+        "primitive_count": 28651,
+        "seed": 157,
+        "ratios": [
+          1.4,
+          0.52,
+          1.0
+        ],
+        "create_exit_code": 0,
+        "reopen_exit_code": 0,
+        "hip": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-qa-independent\\qa-x8gdvepm\\seed-157\\custom.hip",
+        "width_exact": true,
+        "width_absolute_error": 0.0,
+        "reused_result": true
+      }
+    ],
+    "protected_files_unchanged": true,
+    "width_relative_tolerance": 2E-06
+  },
+  "independent_bitness_diagnostic": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-qa-independent\\check_candidate.py\", line 125, in <module>\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-qa-independent\\check_candidate.py\", line 101, in main\r\n    print(json.dumps(inspect_saved(arguments.inspect)))\r\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-qa-independent\\check_candidate.py\", line 55, in inspect_saved\r\n    raise AssertionError(f\"Expected exact ground 0 and size {SIZE}, got {minimum[1]}, {horizontal}\")\r\nAssertionError: Expected exact ground 0 and size 1.75, got 0.0, 1.7499998807907104\r\n",
+  "review_fix": "Fit the projected bounding box for landscape, portrait and widescreen. Scale both clipping planes, separate GUI output by HIP name and use edge-connected face adjacency."
+}
