@@ -29,6 +29,21 @@ class RockSettings:
     weathering: float = 0.7
     resolution: int = 40
 
+    def __post_init__(self) -> None:
+        limits = (
+            ("seed", self.seed, SEED_RANGE),
+            ("size", self.size, SIZE_RANGE),
+            ("planes", self.planes, PLANE_RANGE),
+            ("weathering", self.weathering, WEATHER_RANGE),
+            ("resolution", self.resolution, RESOLUTION_RANGE),
+        )
+        for name, value, (minimum, maximum) in limits:
+            if not minimum <= value <= maximum:
+                raise ValueError(f"{name} must be between {minimum} and {maximum}")
+        minimum, maximum = PROPORTION_RANGE
+        if len(self.proportions) != 3 or not all(minimum <= value <= maximum for value in self.proportions):
+            raise ValueError(f"proportions must contain three values between {minimum} and {maximum}")
+
 
 def add_rock_parameters(container: hou.ObjNode, settings: RockSettings) -> None:
     controls = (

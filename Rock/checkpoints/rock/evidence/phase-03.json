@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "editable_controls": {
+    "rock_seed": true,
+    "rock_size": true,
+    "rock_proportionsy": true,
+    "rock_planes": true,
+    "rock_weathering": true,
+    "rock_resolution": true
+  },
+  "restored_geometry_sha256": "18723b001d85e24d135148ae608ca32ae61ebb858107e604e181418395013440",
+  "input_size": 3.5,
+  "points": 4567,
+  "cli": {
+    "node": "/obj/procedural_rock/OUT_ROCK",
+    "node_type": "Sop/null",
+    "point_count": 4567,
+    "primitive_count": 8892,
+    "vertex_count": 26914,
+    "bounds": {
+      "min": [
+        -1.75,
+        0.0,
+        -1.1620515584945679
+      ],
+      "max": [
+        1.75,
+        1.6002448797225952,
+        1.1620515584945679
+      ]
+    },
+    "attributes": {
+      "point": [
+        {
+          "name": "P",
+          "type": "Float",
+          "size": 3,
+          "array": false
+        },
+        {
+          "name": "rest",
+          "type": "Float",
+          "size": 3,
+          "array": false
+        }
+      ],
+      "vertex": [
+        {
+          "name": "N",
+          "type": "Float",
+          "size": 3,
+          "array": false
+        }
+      ],
+      "primitive": [],
+      "detail": [
+        {
+          "name": "rock_seed",
+          "type": "Int",
+          "size": 1,
+          "array": false
+        },
+        {
+          "name": "support_normals",
+          "type": "Float",
+          "size": 3,
+          "array": true
+        },
+        {
+          "name": "support_offsets",
+          "type": "Float",
+          "size": 1,
+          "array": true
+        }
+      ]
+    },
+    "warnings": [],
+    "settings": {
+      "seed": 81,
+      "size": 3.5,
+      "proportions": [
+        1.25,
+        0.65,
+        0.9
+      ],
+      "planes": 18,
+      "weathering": 0.45,
+      "resolution": 22
+    },
+    "hip": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\rock-preflight\\controls.hip"
+  },
+  "invalid_size_exit": 2,
+  "invalid_size_error": "usage: create_procedural_rock.py [-h] --output OUTPUT [--seed SEED]\r\n                                 [--size SIZE] [--proportions X Y Z]\r\n                                 [--planes PLANES] [--weathering WEATHERING]\r\n                                 [--resolution RESOLUTION]\r\ncreate_procedural_rock.py: error: size must be between 0.05 and 100.0\r\n"
+}
