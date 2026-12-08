@@ -20,6 +20,10 @@
 
 采纳已通过的完整烟雾测试，包含六个独立进程、全部原始日志、441 点、400 个四边形、1600 个顶点，以及 PNG 640×480 解码结果。HIP 实际 SHA-256 与原始记录相同。[运行结果](checkpoints/evidence/phase-03.json) · [HIP](checkpoints/terrain.hip)
 
+## Phase 4
+
+在当前文档集合上复验 Python 3.11 语法、PowerShell 解析和 Markdown 本地链接。可运行规范所记录的清洁会话 smoke 命令已在 Phase 3 成功退出，探测和 smoke 实验沿用原始运行。[静态验收](checkpoints/evidence/phase-04.json)
+
 ## 视觉审查
 
 `NEEDS_ARTIST_REVIEW`。构图、布光和美术呈现需要单独人工判断，自动检查以几何契约和 PNG 像素证据为准。
