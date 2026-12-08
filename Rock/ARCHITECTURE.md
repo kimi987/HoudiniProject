@@ -44,3 +44,7 @@ HIP、JSON 和 PNG 在目标同卷的暂存目录中生成。工具检验产物�
 Main Agent 按阶段依赖管理状态、分配独立任务、集成结果和执行验收。各 Agent 在各自文件或测试范围内并行工作，报告代码、测试结果和任务状态。单项失败时继续同一阶段的独立工作，待依赖修复并重新通过验收后再推进。状态、负责人和下一步以 `PROJECT_STATUS.md` 为准。
 
 PNG 自动检查覆盖约定的技术指标。构图、材质和光照的艺术判断单独记录为 `NEEDS_ARTIST_REVIEW`。
+
+## 程序化岩石资产
+
+`create_procedural_rock.py` 把 `rock_geometry.py` 的封底网格、`vex/rock/` 的层理与颜色以及 `rock_studio.py` 的可调摄影场景组合为可编辑 HIP。生成器保存 Wrangle 源码，渲染器通过已保存的 ROP 重开同一场景。资产交付、恢复与 R0–R9 的 Git 证据由 `python -B tools/check_rock_delivery.py` 核对。[程序化岩石使用说明](docs/procedural-rock.md)

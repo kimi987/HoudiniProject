@@ -1,0 +1,131 @@
+{
+  "commit_scope": "Rock/",
+  "completed_commits": {
+    "0": "fd1a804dc9bba25b6efce7f022a1caa2e0320b66",
+    "1": "cdc90c7a24258d0c3ab6c7efb51d8b1c5f570b21",
+    "2": "0623c91d0ed16768f509bf1ff78544c6afaad8f1",
+    "3": "542539c7268125315ed6a24b329e627b071f4de7",
+    "4": "2d245baca097d536702fc2439e7857ccdf338662",
+    "5": "a819e4e76e4dc3558fc256a62d890458e7ed7a5b",
+    "6": "3a9fa6687d08bb67388271a65ce528fd2e6a5fed",
+    "7": "3d808aefc50cc062e6978483c344708f2930f1b6",
+    "8": "b574d0135c5564f5e30dbbd9059d366bd8c5dbf8"
+  },
+  "next_phase": 9,
+  "artifact_sha256": {
+    "procedural_rock.hip": "f1093c6cbcdaabe414030fc74a15f53ed9df6249183c10739cd9c2277a9a3f53",
+    "geometry.json": "1e25a2da710c2e33f81929f5aee4197f334fc4fd1b30f87fbb854fb921a6cb89",
+    "preview.png": "52e9912755202d1dc9a873d8a9f640e1c3b1d86bdab5352ce933d1872f3096aa",
+    "preview_seed_37.png": "dfa9cb28b8d8a5a88e2157cf51ec9baa5d9cf7951cc0a8d76d8657cfbbf3d881",
+    "preview_seed_81.png": "cb763b91d47d692ecee90d9fec44311f7ea459db70c663d8859f4239dff27591"
+  },
+  "status": "passed",
+  "python_scripts": 21,
+  "markdown_documents": 10,
+  "powershell_scripts": 2,
+  "reopened": {
+    "status": "passed",
+    "final_hip_sha256": "f1093c6cbcdaabe414030fc74a15f53ed9df6249183c10739cd9c2277a9a3f53",
+    "identical_mesh_with_recooked_hero": true,
+    "reopened": {
+      "settings": {
+        "seed": 206,
+        "size": 2.4,
+        "proportions": [
+          1.18,
+          0.75,
+          0.92
+        ],
+        "planes": 16,
+        "weathering": 0.42,
+        "resolution": 40
+      },
+      "points": 14709,
+      "primitives": 28956,
+      "edges": 43663,
+      "dimensions": [
+        2.4000000953674316,
+        1.176340103149414,
+        1.7691749334335327
+      ],
+      "volume": 2.685830666601703,
+      "base_area": 0.9803104996681213,
+      "mesh_sha256": "15174d4f65e4191dc4b29482e7d43d3eb4840408f6357533869157bc91d58352",
+      "camera_resolutions": [
+        [
+          960,
+          720
+        ],
+        [
+          480,
+          960
+        ],
+        [
+          1600,
+          600
+        ]
+      ]
+    }
+  },
+  "initial_fingerprint_diagnostic": "Traceback (most recent call last):\r\n  File \"<string>\", line 18, in <module>\r\nAssertionError: ({'settings': {'seed': 206, 'size': 2.4, 'proportions': (1.18, 0.75, 0.92), 'planes': 16, 'weathering': 0.42, 'resolution': 40}, 'points': 14709, 'primitives': 28956, 'edges': 43663, 'dimensions': [2.4000000953674316, 1.176340103149414, 1.7691749334335327], 'volume': 2.6858306665346063, 'base_area': 0.9803104996681213, 'mesh_sha256': 'bf9f9f607a1c944c5ddbc846dc7c7036a6b1d63dd60b346d51490999c6163ec4', 'camera_resolutions': [[960, 720], [480, 960], [1600, 600]]}, {'settings': {'seed': 206, 'size': 2.4, 'proportions': [1.18, 0.75, 0.92], 'planes': 16, 'weathering': 0.42, 'resolution': 40}, 'points': 14709, 'primitives': 28956, 'edges': 43663, 'dimensions': [2.4000000953674316, 1.176340103149414, 1.7691749334335327], 'volume': 2.685830666601703, 'base_area': 0.9803104996681213, 'mesh_sha256': '15174d4f65e4191dc4b29482e7d43d3eb4840408f6357533869157bc91d58352', 'camera_resolutions': [[960, 720], [480, 960], [1600, 600]]})\r\n",
+  "per_sop_recomparison": {
+    "triangular_shell": {
+      "topology_identical": true,
+      "different_components": 0,
+      "max_delta": 0.0,
+      "first_deltas": [],
+      "hash_equal": true
+    },
+    "support_planes": {
+      "topology_identical": true,
+      "different_components": 0,
+      "max_delta": 0.0,
+      "first_deltas": [],
+      "hash_equal": true
+    },
+    "fracture_and_erode": {
+      "topology_identical": true,
+      "different_components": 0,
+      "max_delta": 0.0,
+      "first_deltas": [],
+      "hash_equal": true
+    },
+    "seal_base": {
+      "topology_identical": true,
+      "different_components": 0,
+      "max_delta": 0.0,
+      "first_deltas": [],
+      "hash_equal": true
+    },
+    "fit_size_and_ground": {
+      "topology_identical": true,
+      "different_components": 0,
+      "max_delta": 0.0,
+      "first_deltas": [],
+      "hash_equal": true
+    },
+    "surface_normals": {
+      "topology_identical": true,
+      "different_components": 0,
+      "max_delta": 0.0,
+      "first_deltas": [],
+      "hash_equal": true
+    },
+    "mineral_bedding_and_patina": {
+      "topology_identical": true,
+      "different_components": 0,
+      "max_delta": 0.0,
+      "first_deltas": [],
+      "hash_equal": true
+    },
+    "OUT_ROCK": {
+      "topology_identical": true,
+      "different_components": 0,
+      "max_delta": 0.0,
+      "first_deltas": [],
+      "hash_equal": true
+    }
+  },
+  "independent_scope_and_blob_audit": "Passed; phases R0-R8 limited to Rock, and all five rock artifact hashes plus the previous terrain hashes match workspace and raw Git blobs.",
+  "artist_review": "NEEDS_ARTIST_REVIEW"
+}

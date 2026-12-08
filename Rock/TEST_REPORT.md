@@ -47,3 +47,13 @@
 ## 视觉审查
 
 `NEEDS_ARTIST_REVIEW`。构图、布光和美术呈现需要单独人工判断，自动检查以几何契约和 PNG 像素证据为准。
+
+## 程序化岩石验收
+
+- R0–R5 完成原有检查点复核、目标 Houdini 节点探测、岩石生成、六项编辑参数、石材层理和 Karma CPU 布光。两组候选经实渲比较，选择不对称的种子 206 作为默认预设。[场景和布光验收](checkpoints/rock/evidence/phase-05.json)
+- R6 复验五个种子的连通闭壳、方向一致的共边、正体积、平底、顶点法线和颜色，另测最小和最大参数组合。审核发现高瘦比例的取景风险，修正后预设和极值均通过横幅、竖幅和宽屏三种相机测试。独立 QA 对种子 157、321 测试了新比例，宽度偏差在 float32 的数值容差内。[几何回归与独立 QA](checkpoints/rock/evidence/phase-06.json)
+- R7 在仅含 HIP 的独立目录中渲染。两种已有输出均返回带 `FileExistsError` 的失败诊断，岩石和原有地形 HIP 哈希一致。[重开与文件保护](checkpoints/rock/evidence/phase-07.json)
+- R8 验证 960×720 主图和两张 640×480 变体的解码、像素差异与发布文件的 SHA-256。[交付验收](checkpoints/rock/evidence/phase-08.json)
+- R9 重开最终 HIP。第一次对照历史原始浮点签名出现差异。按相同 SOP 顺序重 cook 参考件和交付件后，各阶段的点位与拓扑一致，最终几何签名与 R6 相同。复核期间交付件 SHA-256 一致。[使用说明](docs/procedural-rock.md)
+
+岩石预览的构图、布光和材质呈现仍为 `NEEDS_ARTIST_REVIEW`。Houdini 目标版本为 20.5.487，渲染验证使用本机 Karma CPU。
