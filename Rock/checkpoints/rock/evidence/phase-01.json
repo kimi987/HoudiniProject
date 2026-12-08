@@ -1,0 +1,386 @@
+{
+  "version": [
+    20,
+    5,
+    487
+  ],
+  "status": "passed",
+  "nodes": {
+    "sphere": {
+      "type": {
+        "value": 0,
+        "menu": {
+          "prim": "Primitive",
+          "poly": "Polygon",
+          "polymesh": "Polygon Mesh",
+          "mesh": "Mesh",
+          "nurbs": "NURBS",
+          "bezier": "Bezier",
+          "polysoup": "Polygon Soup"
+        }
+      },
+      "freq": {
+        "value": 2
+      },
+      "rad": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "polygon_frequency_4": [
+        162,
+        320,
+        3,
+        0.03603209927678108
+      ],
+      "polygon_frequency_16": [
+        2562,
+        5120,
+        3,
+        0.0022753437515348196
+      ],
+      "polygon_frequency_32": [
+        10242,
+        20480,
+        3,
+        0.0005691263359040022
+      ],
+      "polygon_frequency_48": [
+        23042,
+        46080,
+        3,
+        0.00025296889361925423
+      ]
+    },
+    "clip::2.0": {
+      "clipop": {
+        "value": 0,
+        "menu": {
+          "above": "Primitives Above the Plane",
+          "below": "Primitives Below the Plane",
+          "both": "All Primitives"
+        }
+      },
+      "dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dist": {
+        "value": 0.0
+      },
+      "group": {
+        "value": ""
+      },
+      "all": [
+        [
+          "group",
+          "Group",
+          ""
+        ],
+        [
+          "attrib",
+          "Clip Attribute",
+          "P"
+        ],
+        [
+          "clipop",
+          "Keep",
+          0
+        ],
+        [
+          "dirtype",
+          "Orient Plane with",
+          0
+        ],
+        [
+          "tx",
+          "Translate",
+          0.0
+        ],
+        [
+          "ty",
+          "Translate",
+          0.0
+        ],
+        [
+          "tz",
+          "Translate",
+          0.0
+        ],
+        [
+          "rx",
+          "Rotate",
+          0.0
+        ],
+        [
+          "ry",
+          "Rotate",
+          0.0
+        ],
+        [
+          "rz",
+          "Rotate",
+          0.0
+        ],
+        [
+          "originx",
+          "Origin",
+          0.0
+        ],
+        [
+          "originy",
+          "Origin",
+          0.0
+        ],
+        [
+          "originz",
+          "Origin",
+          0.0
+        ],
+        [
+          "dirx",
+          "Direction",
+          1.0
+        ],
+        [
+          "diry",
+          "Direction",
+          0.0
+        ],
+        [
+          "dirz",
+          "Direction",
+          0.0
+        ],
+        [
+          "dist",
+          "Distance",
+          0.0
+        ],
+        [
+          "snaptol",
+          "Snapping Tolerance",
+          1E-05
+        ],
+        [
+          "dofill",
+          "Fill Polygons along Clipping Plane",
+          0
+        ],
+        [
+          "dosplit",
+          "Split Connectivity",
+          0
+        ],
+        [
+          "outgroups",
+          "outgroups",
+          0
+        ],
+        [
+          "replace",
+          "Replace Existing",
+          1
+        ],
+        [
+          "useclipedges",
+          "Use Clipped Edges",
+          0
+        ],
+        [
+          "clipedges",
+          "Clipped Edges",
+          "clippededges"
+        ],
+        [
+          "useclipprims",
+          "Use Clipped Primitives",
+          0
+        ],
+        [
+          "clipprims",
+          "Clipped Primitives",
+          "clipped"
+        ],
+        [
+          "useaboveprims",
+          "Use Above Primitives",
+          0
+        ],
+        [
+          "aboveprims",
+          "Above Primitives",
+          "above"
+        ],
+        [
+          "usebelowprims",
+          "Use Below Primitives",
+          0
+        ],
+        [
+          "belowprims",
+          "Below Primitives",
+          "below"
+        ],
+        [
+          "usefillpolygons",
+          "Use Filled Polygons",
+          1
+        ],
+        [
+          "fillpolygons",
+          "Filled Polygons",
+          "filled"
+        ]
+      ]
+    },
+    "normal": {
+      "type": {
+        "value": 1,
+        "menu": {
+          "typepoint": "Points",
+          "typevertex": "Vertices",
+          "typeprim": "Primitives",
+          "typedetail": "Detail"
+        }
+      },
+      "cuspangle": {
+        "value": 60.0
+      },
+      "method": {
+        "value": 1
+      }
+    },
+    "divide": {
+      "convex": {
+        "value": 1
+      },
+      "usemaxsides": {
+        "value": 1
+      }
+    },
+    "attribwrangle": {
+      "class": {
+        "value": 2,
+        "menu": {
+          "detail": "Detail (only once)",
+          "primitive": "Primitives",
+          "point": "Points",
+          "vertex": "Vertices",
+          "number": "Numbers"
+        }
+      },
+      "snippet": {
+        "value": ""
+      }
+    },
+    "hlight": {
+      "light_type": {
+        "value": 0,
+        "menu": {
+          "point": "Point",
+          "line": "Line",
+          "grid": "Grid",
+          "disk": "Disk",
+          "sphere": "Sphere",
+          "tube": "Tube",
+          "geo": "Geometry",
+          "distant": "Distant",
+          "sun": "Sun"
+        }
+      },
+      "areasize": [
+        1.0,
+        1.0
+      ],
+      "lookatpath": {
+        "value": ""
+      },
+      "light_intensity": {
+        "value": 1.0
+      },
+      "light_color": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "karma": {
+      "engine": {
+        "value": "cpu"
+      },
+      "camera": {
+        "value": "/obj/cam1"
+      },
+      "pathtracedsamples": {
+        "value": 128
+      },
+      "picture": {
+        "value": "D:/Learn/HoudiniProject/Rock/render/untitled.karma1.0001.exr"
+      }
+    },
+    "principledshader::2.0": {
+      "basecolor_usePointColor": {
+        "value": 1
+      },
+      "basecolor": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "rough": {
+        "value": 0.3
+      },
+      "metallic": {
+        "value": 0.0
+      },
+      "rough_useTexture": {
+        "value": 0
+      }
+    }
+  },
+  "clip_probe": [
+    {
+      "dirtype": {
+        "direction": "Direction",
+        "xform": "Transform"
+      }
+    },
+    {
+      "mode": "direction",
+      "cut": -0.7598239660263062,
+      "min": [
+        -1.0,
+        -0.7598239779472351,
+        -1.0
+      ],
+      "caps": 1,
+      "errors": []
+    },
+    {
+      "mode": "xform",
+      "cut": -0.7598239660263062,
+      "min": [
+        -0.7598239779472351,
+        -0.9997683763504028,
+        -1.0
+      ],
+      "caps": 1,
+      "errors": []
+    },
+    {
+      "normal_methods": {
+        "uniform": "Each Vertex Equally",
+        "angle": "By Vertex Angle",
+        "area": "By Face Area"
+      }
+    }
+  ],
+  "architecture": "Closed polygon sphere; seeded support planes; band-limited weathering; native Clip 2.0 closure; weighted vertex normals."
+}

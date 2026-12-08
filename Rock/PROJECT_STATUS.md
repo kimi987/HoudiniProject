@@ -45,7 +45,7 @@
 | Rock Phase | 范围 | 状态 | 自动验收 | 证据 |
 | --- | --- | --- | --- | --- |
 | R0 | 目标与检查点基线 | COMPLETED | 旧 HIP、JSON、PNG 哈希吻合，恢复入口通过，Git 范围清晰 | [验收证据](checkpoints/rock/evidence/phase-00.json) |
-| R1 | 目标运行时与节点契约 | NOT_STARTED | 20.5.487 实测原生网格、属性、相机、布光所需参数 | 待更新 |
+| R1 | 目标运行时与节点契约 | COMPLETED | 20.5.487 实测原生网格、属性、相机、布光所需参数 | [验收证据](checkpoints/rock/evidence/phase-01.json) |
 | R2 | 岩石几何 | NOT_STARTED | 独立 VEX 在闭合三角基底上生成落地的多面体 | 待更新 |
 | R3 | 可编辑参数和生成器 | NOT_STARTED | 种子、尺度、比例、主岩面数、风化有实际作用，独立 CLI 可生成新 HIP | 待更新 |
 | R4 | 层理和材质 | NOT_STARTED | 点法线、岩色及粗糙度属性可读且变化，绑定内置材质 | 待更新 |
@@ -58,5 +58,5 @@
 | Agent | 任务 | 状态 |
 | --- | --- | --- |
 | Main | 几何、生成器、预览集成和交付 | IN_PROGRESS |
-| architecture | 岩石建模方案与验收条件 | IN_PROGRESS |
+| architecture | 岩石建模方案与验收条件 | COMPLETED |
 | baseline_audit | 原生布光和 Karma 参数探测 | IN_PROGRESS |
