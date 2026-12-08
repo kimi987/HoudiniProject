@@ -1,0 +1,246 @@
+{
+  "status": "passed",
+  "checkpoint_sha256": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216",
+  "checks": {
+    "custom_grid": true,
+    "wrangle_classes": true,
+    "empty_sop": true,
+    "bad_node": true,
+    "input_preserved": true
+  },
+  "suites": {
+    "geometry-cy4jwk2_": {
+      "result": {
+        "status": "passed",
+        "checks": {
+          "custom_grid": true,
+          "wrangle_classes": true
+        },
+        "steps": [
+          {
+            "name": "create_grid",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\create_sop_network.py",
+              "--rows",
+              "4",
+              "--cols",
+              "6",
+              "--output",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\grid.hip"
+            ],
+            "stdout": "create_grid.stdout.log",
+            "stderr": "create_grid.stderr.log",
+            "expected_exit_code": 0,
+            "exit_code": 0,
+            "seconds": 3.767
+          },
+          {
+            "name": "inspect_grid",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py",
+              "--hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\grid.hip",
+              "--node",
+              "/obj/terrain/OUT"
+            ],
+            "stdout": "inspect_grid.stdout.log",
+            "stderr": "inspect_grid.stderr.log",
+            "expected_exit_code": 0,
+            "exit_code": 0,
+            "seconds": 3.789
+          },
+          {
+            "name": "wrangle_point",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py",
+              "--hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\grid.hip",
+              "--node",
+              "/obj/terrain/OUT",
+              "--vex",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\owner_marker.vex",
+              "--run-over",
+              "point",
+              "--output-hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\wrangle_point.hip"
+            ],
+            "stdout": "wrangle_point.stdout.log",
+            "stderr": "wrangle_point.stderr.log",
+            "expected_exit_code": 0,
+            "exit_code": 0,
+            "seconds": 5.278
+          },
+          {
+            "name": "wrangle_primitive",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py",
+              "--hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\grid.hip",
+              "--node",
+              "/obj/terrain/OUT",
+              "--vex",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\owner_marker.vex",
+              "--run-over",
+              "primitive",
+              "--output-hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\wrangle_primitive.hip"
+            ],
+            "stdout": "wrangle_primitive.stdout.log",
+            "stderr": "wrangle_primitive.stderr.log",
+            "expected_exit_code": 0,
+            "exit_code": 0,
+            "seconds": 4.519
+          },
+          {
+            "name": "wrangle_vertex",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py",
+              "--hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\grid.hip",
+              "--node",
+              "/obj/terrain/OUT",
+              "--vex",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\owner_marker.vex",
+              "--run-over",
+              "vertex",
+              "--output-hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\wrangle_vertex.hip"
+            ],
+            "stdout": "wrangle_vertex.stdout.log",
+            "stderr": "wrangle_vertex.stderr.log",
+            "expected_exit_code": 0,
+            "exit_code": 0,
+            "seconds": 5.262
+          },
+          {
+            "name": "wrangle_detail",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py",
+              "--hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\grid.hip",
+              "--node",
+              "/obj/terrain/OUT",
+              "--vex",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\owner_marker.vex",
+              "--run-over",
+              "detail",
+              "--output-hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\wrangle_detail.hip"
+            ],
+            "stdout": "wrangle_detail.stdout.log",
+            "stderr": "wrangle_detail.stderr.log",
+            "expected_exit_code": 0,
+            "exit_code": 0,
+            "seconds": 5.047
+          }
+        ],
+        "run_directory": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_"
+      },
+      "logs": {
+        "create_grid.stdout.log": "Saved /obj/terrain/OUT to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\geometry-cy4jwk2_\\grid.hip\r\n",
+        "create_grid.stderr.log": "",
+        "inspect_grid.stdout.log": "{\r\n  \"node\": \"/obj/terrain/OUT\",\r\n  \"node_type\": \"Sop/null\",\r\n  \"point_count\": 24,\r\n  \"primitive_count\": 15,\r\n  \"vertex_count\": 60,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.21333332359790802,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": []\r\n}\r\n",
+        "inspect_grid.stderr.log": "",
+        "wrangle_point.stdout.log": "{\r\n  \"node\": \"/obj/terrain/execute_vex\",\r\n  \"node_type\": \"Sop/attribwrangle\",\r\n  \"point_count\": 24,\r\n  \"primitive_count\": 15,\r\n  \"vertex_count\": 60,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.21333332359790802,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"cli_owner_marker\",\r\n        \"type\": \"Int\",\r\n        \"size\": 1,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": [],\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\phase-06\\\\geometry-cy4jwk2_\\\\wrangle_point.hip\"\r\n}\r\n",
+        "wrangle_point.stderr.log": "",
+        "wrangle_primitive.stdout.log": "{\r\n  \"node\": \"/obj/terrain/execute_vex\",\r\n  \"node_type\": \"Sop/attribwrangle\",\r\n  \"point_count\": 24,\r\n  \"primitive_count\": 15,\r\n  \"vertex_count\": 60,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.21333332359790802,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [\r\n      {\r\n        \"name\": \"cli_owner_marker\",\r\n        \"type\": \"Int\",\r\n        \"size\": 1,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": [],\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\phase-06\\\\geometry-cy4jwk2_\\\\wrangle_primitive.hip\"\r\n}\r\n",
+        "wrangle_primitive.stderr.log": "",
+        "wrangle_vertex.stdout.log": "{\r\n  \"node\": \"/obj/terrain/execute_vex\",\r\n  \"node_type\": \"Sop/attribwrangle\",\r\n  \"point_count\": 24,\r\n  \"primitive_count\": 15,\r\n  \"vertex_count\": 60,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.21333332359790802,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [\r\n      {\r\n        \"name\": \"cli_owner_marker\",\r\n        \"type\": \"Int\",\r\n        \"size\": 1,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"primitive\": [],\r\n    \"detail\": []\r\n  },\r\n  \"warnings\": [],\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\phase-06\\\\geometry-cy4jwk2_\\\\wrangle_vertex.hip\"\r\n}\r\n",
+        "wrangle_vertex.stderr.log": "",
+        "wrangle_detail.stdout.log": "{\r\n  \"node\": \"/obj/terrain/execute_vex\",\r\n  \"node_type\": \"Sop/attribwrangle\",\r\n  \"point_count\": 24,\r\n  \"primitive_count\": 15,\r\n  \"vertex_count\": 60,\r\n  \"bounds\": {\r\n    \"min\": [\r\n      -1.0,\r\n      0.0,\r\n      -1.0\r\n    ],\r\n    \"max\": [\r\n      1.0,\r\n      0.21333332359790802,\r\n      1.0\r\n    ]\r\n  },\r\n  \"attributes\": {\r\n    \"point\": [\r\n      {\r\n        \"name\": \"Cd\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"N\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      },\r\n      {\r\n        \"name\": \"P\",\r\n        \"type\": \"Float\",\r\n        \"size\": 3,\r\n        \"array\": false\r\n      }\r\n    ],\r\n    \"vertex\": [],\r\n    \"primitive\": [],\r\n    \"detail\": [\r\n      {\r\n        \"name\": \"cli_owner_marker\",\r\n        \"type\": \"Int\",\r\n        \"size\": 1,\r\n        \"array\": false\r\n      }\r\n    ]\r\n  },\r\n  \"warnings\": [],\r\n  \"hip\": \"D:\\\\Learn\\\\HoudiniProject\\\\Rock\\\\artifacts\\\\phase-06\\\\geometry-cy4jwk2_\\\\wrangle_detail.hip\"\r\n}\r\n",
+        "wrangle_detail.stderr.log": ""
+      }
+    },
+    "cli-io-7_5amyys": {
+      "result": {
+        "status": "passed",
+        "checks": {
+          "empty_sop": true,
+          "bad_node": true,
+          "input_preserved": true
+        },
+        "steps": [
+          {
+            "name": "empty_sop",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\export_geometry_report.py",
+              "--hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\输入 输出\\cli-io-7_5amyys\\空 几何.hip",
+              "--node",
+              "/obj/empty_fixture/OUT",
+              "--output",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\输入 输出\\cli-io-7_5amyys\\空 统计.json"
+            ],
+            "stdout": "empty_sop.stdout.log",
+            "stderr": "empty_sop.stderr.log",
+            "expected_exit_code": 0,
+            "exit_code": 0,
+            "seconds": 3.709
+          },
+          {
+            "name": "bad_node",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py",
+              "--hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\checkpoints\\terrain.hip",
+              "--node",
+              "/obj/terrain/does_not_exist"
+            ],
+            "stdout": "bad_node.stdout.log",
+            "stderr": "bad_node.stderr.log",
+            "expected_exit_code": 1,
+            "exit_code": 1,
+            "seconds": 3.634
+          },
+          {
+            "name": "input_preserved",
+            "command": [
+              "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+              "-u",
+              "D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py",
+              "--vex",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\输入 输出\\cli-io-7_5amyys\\着色 测试.vex",
+              "--hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\输入 输出\\cli-io-7_5amyys\\保留 输入.hip",
+              "--node",
+              "/obj/terrain/OUT",
+              "--output-hip",
+              "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\输入 输出\\cli-io-7_5amyys\\保留 输入.hip"
+            ],
+            "stdout": "input_preserved.stdout.log",
+            "stderr": "input_preserved.stderr.log",
+            "expected_exit_code": 1,
+            "exit_code": 1,
+            "seconds": 3.818
+          }
+        ],
+        "run_directory": "D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\输入 输出\\cli-io-7_5amyys",
+        "hip_sha256": "ffa92ec1f7a5fc7d062c3a1186f5f23f862c606d049d390c9df088f434b59216"
+      },
+      "logs": {
+        "empty_sop.stdout.log": "Saved geometry report to D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\输入 输出\\cli-io-7_5amyys\\空 统计.json\r\n",
+        "empty_sop.stderr.log": "",
+        "bad_node.stdout.log": "",
+        "bad_node.stderr.log": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 55, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\inspect_geometry.py\", line 51, in main\r\n    print(format_json(geometry_report(load_sop(args.hip, args.node))), end=\"\")\r\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 48, in load_sop\r\n    raise ValueError(f\"No SOP node at {node_path} in {path.resolve()}\")\r\nValueError: No SOP node at /obj/terrain/does_not_exist in D:\\Learn\\HoudiniProject\\Rock\\checkpoints\\terrain.hip\r\n",
+        "input_preserved.stdout.log": "",
+        "input_preserved.stderr.log": "Traceback (most recent call last):\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 41, in <module>\r\n    run_cli(main)\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 23, in run_cli\r\n    main()\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\execute_vex.py\", line 36, in main\r\n    report[\"hip\"] = str(save_hip(args.output_hip))\r\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 98, in save_hip\r\n    output = new_output(path, HIP_SUFFIXES)\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\Learn\\HoudiniProject\\Rock\\tools\\houdini_common.py\", line 80, in new_output\r\n    raise FileExistsError(f\"Output already exists: {path.absolute()}\")\r\nFileExistsError: Output already exists: D:\\Learn\\HoudiniProject\\Rock\\artifacts\\phase-06\\输入 输出\\cli-io-7_5amyys\\保留 输入.hip\r\n"
+      }
+    }
+  }
+}

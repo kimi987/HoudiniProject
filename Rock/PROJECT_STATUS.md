@@ -12,7 +12,7 @@
 | 3 | 自动化 HIP 测试 | COMPLETED | 跨进程 reopen、441 点、400 个四边形、法线颜色和 PNG 校验、HIP 哈希一致 | [验收证据](checkpoints/evidence/phase-03.json) · [HIP](checkpoints/terrain.hip) |
 | 4 | 项目开发与测试规范 | COMPLETED | Python 和 PowerShell 静态检查、本地文档链接及文档命令验证 | [验收证据](checkpoints/evidence/phase-04.json) · [HIP](checkpoints/terrain.hip) |
 | 5 | 从提交恢复检查点 | COMPLETED | 从 Phase 3 提交提取缓存和 HIP，独立重开，几何和 PNG 通过同一契约 | [验收证据](checkpoints/evidence/phase-05.json) · [HIP](checkpoints/terrain.hip) |
-| 6 | CLI 回归 | NOT_STARTED | 路径、Wrangle 运行范围、输入输出保护和空几何等边界有可重放检查 | 待更新 |
+| 6 | CLI 回归 | COMPLETED | 路径、Wrangle 运行范围、输入输出保护和空几何等边界有可重放检查 | [验收证据](checkpoints/evidence/phase-06.json) · [HIP](checkpoints/terrain.hip) |
 | 7 | 失败恢复和并发发布 | NOT_STARTED | 失败保留诊断，修复后可重试，竞争路径只有一个发布者 | 待更新 |
 | 8 | 预览交付 | NOT_STARTED | PNG 有正确画幅、可见几何和前景颜色，艺术判断独立记录 | 待更新 |
 | 9 | 最终交付审计 | NOT_STARTED | 所有阶段证据、检查点哈希、提交范围和交付路径一致 | 待更新 |
@@ -24,6 +24,9 @@
 | Main | 依赖排序、验收、集成、检查点与提交 | IN_PROGRESS |
 | architecture | Phase 0 架构与恢复说明 | COMPLETED |
 | baseline_audit | Phase 0 既有验收证据审计 | COMPLETED |
+
+| architecture | Phase 6 Grid 密度与 VEX 运行范围 | COMPLETED |
+| baseline_audit | Phase 6 空 SOP 和输入保护 | COMPLETED |
 
 ## 人工视觉审查
 

@@ -28,6 +28,10 @@
 
 从 Phase 3 提交恢复 HIP、JSON、PNG 与哈希清单。Git archive 的子 shell 被沙箱拒绝后改用 git cat-file，并按 SHA-256 解析旧提交继承的本地 Git LFS 对象。新的 hython 在无外部 VEX 的快照中成功验证几何和预览，恢复件哈希保持一致。Rock 检查点此后直接保存为 Git blob。[恢复验收与原始日志](checkpoints/evidence/phase-05.json)
 
+## Phase 6
+
+并行验证 4×6 Grid 的 24 点、15 个四边形和 60 个顶点，覆盖点、面、顶点和 detail Wrangle 的属性所有者与赋值。含中文与空格的 HIP、VEX 和 JSON 路径测试通过。空 SOP 返回零计数和空包围盒，错误节点与同路径输出保留异常日志，检查点哈希一致。[两组回归结果和日志](checkpoints/evidence/phase-06.json)
+
 ## 视觉审查
 
 `NEEDS_ARTIST_REVIEW`。构图、布光和美术呈现需要单独人工判断，自动检查以几何契约和 PNG 像素证据为准。
