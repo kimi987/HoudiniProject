@@ -7,7 +7,7 @@
 | Phase | 范围 | 状态 | 自动验收 | 证据 |
 | --- | --- | --- | --- | --- |
 | 0 | 恢复基线与 Git 作用域 | COMPLETED | 四份恢复文档可读，已有 HIP 和缓存与已通过的运行一致，Git 写入仅涉及 Rock | [验收证据](checkpoints/evidence/phase-00.json) · [HIP](checkpoints/terrain.hip) |
-| 1 | Houdini、hython 和 HOM | NOT_STARTED | 版本 20.5.487，Python 3.11.7，最小 Grid cook 为 4 点 1 面 | 待更新 |
+| 1 | Houdini、hython 和 HOM | COMPLETED | 版本 20.5.487，Python 3.11.7，最小 Grid cook 为 4 点 1 面 | [验收证据](checkpoints/evidence/phase-01.json) · [HIP](checkpoints/terrain.hip) |
 | 2 | 六个独立工具 | NOT_STARTED | 六个入口成功，错误路径、VEX 编译错误和写入冲突有完整诊断 | 待更新 |
 | 3 | 自动化 HIP 测试 | NOT_STARTED | 跨进程 reopen、441 点、400 个四边形、法线颜色和 PNG 校验、HIP 哈希一致 | 待更新 |
 | 4 | 项目开发与测试规范 | NOT_STARTED | Python 和 PowerShell 静态检查、本地文档链接及文档命令验证 | 待更新 |

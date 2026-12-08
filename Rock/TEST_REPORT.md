@@ -6,7 +6,11 @@
 
 ## 检查点与缓存
 
-`checkpoints/terrain.hip` 是前序完整自动化测试保存的 HIP。`checkpoints/geometry.json` 和 `checkpoints/preview.png` 保存报告与渲染缓存。阶段证据保存在 `checkpoints/evidence/`，原始运行日志在 `artifacts/`。首次基线审计进行中。
+`checkpoints/terrain.hip` 是前序完整自动化测试保存的 HIP。`checkpoints/geometry.json` 和 `checkpoints/preview.png` 保存报告与渲染缓存。阶段证据保存在 `checkpoints/evidence/`，原始运行日志在 `artifacts/`。Phase 0 已核对基线运行目录、HIP 检查点和缓存哈希。
+
+## Phase 1
+
+采纳已有环境探测。HOM 返回 20.5.487，Python 3.11.7，Grid 生成 4 点 1 面，退出码 0。[环境报告](docs/environment-report.md) · [原始日志和数据](checkpoints/evidence/phase-01.json)
 
 ## 视觉审查
 
