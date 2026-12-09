@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "houdini": [
+    20,
+    5,
+    487
+  ],
+  "input": {
+    "size_x": 4.0,
+    "size_y": 2.0,
+    "size_z": 5.0,
+    "seed": 1234,
+    "face_px": 1,
+    "face_nx": 0,
+    "face_py": 1,
+    "face_ny": 0,
+    "face_pz": 1,
+    "face_nz": 0,
+    "shape_irregularity": 0.12,
+    "erosion_macro": 0.16,
+    "erosion_medium": 0.045,
+    "erosion_micro": 0.008,
+    "edge_damage": 0.18,
+    "corner_damage": 0.25,
+    "crack_width": 0.08,
+    "crack_depth": 0.1,
+    "crack_branch": 0.65,
+    "crack_direction": 0.26,
+    "strata_strength": 0.12,
+    "seamless": 0
+  },
+  "points": 3076,
+  "primitives": 3072,
+  "edges": 6144,
+  "selected_face_protection": {
+    "selected": {
+      "count": 1248,
+      "max": 0.1849207878112793
+    },
+    "protected": {
+      "count": 1378,
+      "max": 0.0
+    },
+    "interior": {
+      "count": 450,
+      "max": 0.0
+    }
+  },
+  "seam_max_displacement": 0.0,
+  "maximum_recess_or_layer_relief": 0.10967016220092773,
+  "branch_affected_points": 7,
+  "masks": {
+    "erosion_mask": {
+      "min": 0.0,
+      "max": 1.0,
+      "active": 1248
+    },
+    "crack_mask": {
+      "min": 0.0,
+      "max": 1.0,
+      "active": 32
+    },
+    "strata_mask": {
+      "min": 0.0,
+      "max": 0.11999999731779099,
+      "active": 461
+    }
+  },
+  "surface_classes": {
+    "1": 512,
+    "0": 2041,
+    "3": 443,
+    "2": 76
+  },
+  "hip": "D:\\Learn\\HoudiniProject\\Rock\\output\\work\\surface\\run-984faa59653b4849b3b2bb0a1a9fa747\\surface_fixture.hip"
+}

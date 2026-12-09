@@ -1,0 +1,21 @@
+// Original exterior face_id remains authoritative. Interior fracture IDs and
+// materials are evaluated first and never converted to crack or strata.
+if (i@surface_type == 1)
+{
+    i@material_id = 1;
+}
+else
+{
+    float crack_peak = 0.0;
+    float strata_peak = 0.0;
+    foreach (int pt; primpoints(0, @primnum))
+    {
+        crack_peak = max(crack_peak, point(0, "crack_mask", pt));
+        strata_peak = max(strata_peak, point(0, "strata_mask", pt));
+    }
+    i@material_id = 0;
+    if (crack_peak > 0.28)
+        i@surface_type = 2;
+    else if (strata_peak > 0.075)
+        i@surface_type = 3;
+}

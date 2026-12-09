@@ -21,6 +21,7 @@ def check_geometry(geometry, stage: int, *, require_uv: bool = True) -> dict:
     require(all(math.isfinite(value) for value in p), "Position contains NaN/Inf")
     rest = geometry.findPointAttrib("rest")
     require(rest is not None and rest.size() == 3, "Missing point rest vector")
+    require(all(math.isfinite(value) for value in geometry.pointFloatAttribValues("rest")), "Nonfinite rest")
 
     mask_ranges = {}
     masks = BASE_MASKS + (SURFACE_MASKS if stage >= 5 else (("erosion_mask",) if stage >= 4 else ()))
@@ -47,9 +48,11 @@ def check_geometry(geometry, stage: int, *, require_uv: bool = True) -> dict:
         require(uv is not None and uv.size() == 3, "Expected native vertex UV")
         require(all(math.isfinite(value) for value in geometry.vertexFloatAttribValues("uv")), "Nonfinite UV")
     normals = geometry.findVertexAttrib("N")
+    if stage >= 6:
+        require(normals is not None and normals.size() == 3, "Final rock needs vertex normals")
     if normals is not None:
         values = geometry.vertexFloatAttribValues("N")
-        require(all(math.hypot(x, y, z) > 0.99 and math.hypot(x, y, z) < 1.01
+        require(len(values) == counts["vertices"] * 3 and all(0.99 < math.hypot(x, y, z) < 1.01
                     for x, y, z in zip(values[0::3], values[1::3], values[2::3], strict=True)), "Invalid vertex normals")
 
     by_piece = defaultdict(list)

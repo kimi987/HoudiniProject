@@ -1,0 +1,33 @@
+// Z-up block rest space. A point incident to any unselected face stays fixed.
+// The fade inside each selected face avoids a step at its protected edges.
+float selected_exposure(vector rest; vector size; int selected[]; int protect_x;
+                        export vector outward; export int exterior)
+{
+    float half_x = size.x * 0.5;
+    float half_y = size.y * 0.5;
+    float shortest = min(size.x, min(size.y, size.z));
+    float contact = shortest * 0.00002;
+    float fade_width = shortest * 0.10;
+    float distances[] = array(half_x - rest.x, half_x + rest.x,
+        half_y - rest.y, half_y + rest.y, size.z - rest.z, rest.z);
+    vector axes[] = array({1,0,0}, {-1,0,0}, {0,1,0},
+        {0,-1,0}, {0,0,1}, {0,0,-1});
+    outward = {0,0,0};
+    exterior = 0;
+    float exposure = 1.0;
+    for (int face = 0; face < 6; face++)
+    {
+        int active = selected[face] && !(protect_x && face < 2);
+        float distance = distances[face];
+        if (distance <= contact)
+        {
+            exterior = 1;
+            outward += axes[face];
+        }
+        if (!active)
+            exposure *= smooth(contact, fade_width, distance);
+    }
+    if (exterior)
+        outward = normalize(outward);
+    return exterior * exposure;
+}

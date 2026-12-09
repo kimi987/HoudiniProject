@@ -1,0 +1,29 @@
+vector size = set(chf("../size_x"), chf("../size_y"), chf("../size_z"));
+int seed = chi("../seed");
+int selected[] = array(chi("../face_px"), chi("../face_nx"),
+    chi("../face_py"), chi("../face_ny"), chi("../face_pz"), chi("../face_nz"));
+vector exterior_normal;
+int is_exterior;
+f@erosion_mask = selected_exposure(v@rest, size, selected, KTT_PRESERVE_X_BOUNDARY,
+    exterior_normal, is_exterior);
+v@erosion_direction = exterior_normal;
+
+if (f@erosion_mask > 0.0)
+{
+    vector unit = v@rest / size;
+    vector seed_offset = rand(set(seed, 41, 244));
+    vector domain = unit + seed_offset * 11.0;
+    vector warp = noise(domain * 2.9);
+    vector bedrock = domain + 0.23 * (warp - 0.5);
+    float shortest = min(size.x, min(size.y, size.z));
+    float profile = (float(noise(bedrock * 2.6)) - 0.5) * chf("../shape_irregularity") * shortest;
+    float macro = (float(noise(bedrock * set(2.8, 5.1, 2.1))) - 0.58) * chf("../erosion_macro");
+    float medium = (float(noise(bedrock * set(11.0, 16.0, 8.0))) - 0.55) * chf("../erosion_medium");
+    float micro = (float(noise(bedrock * 43.0)) - 0.5) * chf("../erosion_micro");
+    float chip = smooth(0.46, 0.75, float(noise(bedrock * set(7.0, 8.0, 4.0))));
+    float edge_loss = f@edge_mask * chf("../edge_damage") * chip;
+    // A selected corner receives the requested cut even when the local chip
+    // noise is below the scattered edge-chip threshold.
+    float corner_loss = f@corner_mask * chf("../corner_damage") * lerp(0.35, 1.0, chip * chip);
+    @P += exterior_normal * f@erosion_mask * (profile + macro + medium + micro - edge_loss - corner_loss);
+}

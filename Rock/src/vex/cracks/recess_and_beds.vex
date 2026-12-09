@@ -1,0 +1,48 @@
+// An oblique crack ribbon and two finite branches use the shared block-space
+// position. Fracture-only points keep their positions and original face IDs.
+vector size = set(chf("../size_x"), chf("../size_y"), chf("../size_z"));
+int seed = chi("../seed");
+vector shift = rand(set(seed, 94, 257));
+vector unit = v@rest / size;
+int exterior = dot(v@erosion_direction, v@erosion_direction) > 0.0;
+float bed_warp = float(noise(unit * 5.0 + shift * 7.0));
+float bed_height = unit.z + 0.18 * unit.x - 0.11 * unit.y + (bed_warp - 0.5) * 0.09;
+float layer = frac(bed_height * 9.0 + shift.z);
+float thin_bed = 1.0 - smooth(0.025, 0.19, abs(layer - 0.5));
+float authored_beds = chf("../strata_strength");
+f@strata_mask = thin_bed * authored_beds * f@erosion_mask;
+
+f@crack_mask = 0.0;
+if (f@erosion_mask > 0.0)
+{
+    float angle = chf("../crack_direction");
+    vector across_axis = set(cos(angle), sin(angle), 0.0);
+    vector along_axis = set(-sin(angle), cos(angle), 0.0);
+    float across = dot(v@rest, across_axis);
+    float along = dot(unit, along_axis);
+    float span = min(size.x, size.y);
+    float jitter = float(noise(set(along * 4.0, unit.z * 5.8, shift.x * 9.0))) - 0.5;
+    float path = span * ((shift.y - 0.5) * 0.22 + jitter * 0.34 + (unit.z - 0.5) * 0.21);
+    float grain = float(noise(set(along * 7.0, unit.z * 8.5, shift.z * 11.0)));
+    float half_width = chf("../crack_width") * (0.28 + 0.47 * grain);
+    float distance = abs(across - path);
+    float main_ribbon = 1.0 - smooth(0.22 * half_width, half_width, distance);
+
+    float branch_amount = chf("../crack_branch");
+    float upper_extent = smooth(0.37, 0.48, unit.z) * (1.0 - smooth(0.78, 0.91, unit.z));
+    float upper_path = path + span * (unit.z - 0.37) * 0.68;
+    float upper_ribbon = (1.0 - smooth(0.13 * half_width, 0.74 * half_width, abs(across - upper_path))) * upper_extent;
+    float lower_extent = smooth(0.08, 0.16, unit.z) * (1.0 - smooth(0.35, 0.49, unit.z));
+    float lower_path = path - span * (0.49 - unit.z) * 0.49;
+    float lower_ribbon = (1.0 - smooth(0.13 * half_width, 0.68 * half_width, abs(across - lower_path))) * lower_extent;
+
+    f@crack_mask = max(main_ribbon, branch_amount * max(upper_ribbon, lower_ribbon)) * f@erosion_mask;
+    float relief = f@crack_mask * chf("../crack_depth") * (0.60 + 0.75 * grain);
+    @P -= v@erosion_direction * (relief + 0.085 * f@strata_mask);
+}
+
+float mineral = float(noise(unit * set(6.8, 9.6, 3.2) + shift * 15.0));
+float color_mix = smooth(0.26, 0.74, 0.72 * mineral + 0.28 * bed_warp);
+vector outer = lerp({0.115,0.103,0.088}, {0.37,0.31,0.237}, color_mix);
+vector inner = lerp({0.088,0.094,0.105}, {0.26,0.243,0.213}, color_mix);
+v@Cd = lerp(inner, outer, exterior) * (1.0 - 0.60 * f@crack_mask - 0.25 * f@strata_mask);
