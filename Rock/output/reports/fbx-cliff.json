@@ -1,0 +1,319 @@
+{
+  "status": "PASS",
+  "input": "hip\\release\\KTT_Procedural_Fractured_Cliff.hip",
+  "input_sha256": "7c9c306e4b999f8ca1e2772f38406d6c45227391d45fa2f5c485b385c785f466",
+  "mode": "cliff",
+  "assets": [
+    {
+      "seed": 1234,
+      "geometry": "output\\geometry\\KTT_Cliff.bgeo.sc",
+      "source_metrics": {
+        "points": 6052,
+        "primitives": 5044,
+        "vertices": 22032,
+        "bounds": [
+          [
+            -2.0,
+            -1.0,
+            0.0
+          ],
+          [
+            6.0,
+            1.0648695230484009,
+            5.056002616882324
+          ]
+        ],
+        "piece_count": 40,
+        "piece_volumes": {
+          "0": 2.8505695319100925,
+          "1": 2.9563729437053867,
+          "2": 3.6270636679574007,
+          "3": 1.8275717258727802,
+          "4": 6.168652200688979,
+          "5": 1.2704844705534943,
+          "6": 1.2194415900112507,
+          "7": 3.4322765480273887,
+          "8": 1.3828380677997658,
+          "9": 1.284801678905393,
+          "10": 2.1877188743412423,
+          "11": 2.0246129337245953,
+          "13": 3.6141642057831413,
+          "14": 0.8063254123771313,
+          "15": 2.678393530977662,
+          "16": 0.43856658131456283,
+          "17": 0.9807615174729166,
+          "18": 0.31693547212500306,
+          "19": 0.46158824540025445,
+          "20": 0.4144755250633104,
+          "21": 2.85056957268241,
+          "22": 2.956372888707525,
+          "23": 3.6270638355890434,
+          "24": 1.8275715632735017,
+          "25": 6.168652438449264,
+          "26": 1.2704843338088811,
+          "27": 1.2194416093338885,
+          "28": 3.432276522094893,
+          "29": 1.3828379834445343,
+          "30": 1.2848015956111212,
+          "31": 2.187718876574136,
+          "32": 2.0246130543895675,
+          "34": 3.614164268576303,
+          "35": 0.8063254284000746,
+          "36": 2.678393440048554,
+          "37": 0.43856657886114797,
+          "38": 0.9807614993113425,
+          "39": 0.3169354626630018,
+          "40": 0.4615882895618125,
+          "41": 0.4144755068864079
+        },
+        "surface_counts": {
+          "0": 4094,
+          "2": 98,
+          "3": 574,
+          "1": 278
+        },
+        "face_counts": {
+          "0": 784,
+          "2": 872,
+          "5": 744,
+          "-1": 278,
+          "3": 888,
+          "1": 746,
+          "4": 732
+        },
+        "masks": {
+          "fmask_px": [
+            0.0,
+            1.0
+          ],
+          "fmask_nx": [
+            0.0,
+            1.0
+          ],
+          "fmask_py": [
+            0.0,
+            1.0
+          ],
+          "fmask_ny": [
+            0.0,
+            1.0
+          ],
+          "fmask_pz": [
+            0.0,
+            1.0
+          ],
+          "fmask_nz": [
+            0.0,
+            1.0
+          ],
+          "edge_mask": [
+            0.0,
+            1.0
+          ],
+          "corner_mask": [
+            0.0,
+            1.0
+          ],
+          "boundary_mask": [
+            0.0,
+            1.0
+          ],
+          "erosion_mask": [
+            0.0,
+            1.0
+          ],
+          "crack_mask": [
+            0.0,
+            1.0
+          ],
+          "strata_mask": [
+            0.0,
+            0.11999999731779099
+          ]
+        },
+        "vertex_normals": true,
+        "vertex_uv": true
+      },
+      "fbx": {
+        "LOD0": {
+          "point_count": 6052,
+          "primitive_count": 11944,
+          "bounds": [
+            [
+              -2.0,
+              0.0,
+              -1.0648695230484009
+            ],
+            [
+              6.0,
+              5.056002616882324,
+              1.0
+            ]
+          ],
+          "point_attributes": [
+            "Alpha",
+            "Cd",
+            "P",
+            "boundary_mask",
+            "corner_mask",
+            "crack_mask",
+            "edge_mask",
+            "erosion_direction_0",
+            "erosion_direction_1",
+            "erosion_direction_2",
+            "erosion_mask",
+            "fbx_rotation",
+            "fbx_scale",
+            "fbx_translation",
+            "fmask_nx",
+            "fmask_ny",
+            "fmask_nz",
+            "fmask_px",
+            "fmask_py",
+            "fmask_pz",
+            "rest_0",
+            "rest_1",
+            "rest_2",
+            "strata_mask"
+          ],
+          "vertex_attributes": [
+            "N",
+            "uv"
+          ],
+          "primitive_attributes": [
+            "face_id",
+            "fracture_mask",
+            "fracture_site",
+            "material_id",
+            "module_id",
+            "name",
+            "piece_id",
+            "primary_exterior",
+            "primary_interior",
+            "rock_id",
+            "secondary_exterior",
+            "secondary_interior",
+            "secondary_parent",
+            "shop_materialpath",
+            "surface_type"
+          ],
+          "file": "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Cliff_LOD0.fbx",
+          "bytes": 464128,
+          "sha256": "37225fb04da0b0a2a83d89d902bf12dfe6f2a56e66710e16fb29185e53a08241"
+        },
+        "LOD1": {
+          "point_count": 3185,
+          "primitive_count": 6210,
+          "bounds": [
+            [
+              -2.0,
+              -2.0574137948869975e-08,
+              -1.0648695230484009
+            ],
+            [
+              6.0,
+              5.056002616882324,
+              1.0000004768371582
+            ]
+          ],
+          "point_attributes": [
+            "Alpha",
+            "Cd",
+            "P",
+            "boundary_mask",
+            "corner_mask",
+            "crack_mask",
+            "edge_mask",
+            "erosion_direction_0",
+            "erosion_direction_1",
+            "erosion_direction_2",
+            "erosion_mask",
+            "fbx_rotation",
+            "fbx_scale",
+            "fbx_translation",
+            "fmask_nx",
+            "fmask_ny",
+            "fmask_nz",
+            "fmask_px",
+            "fmask_py",
+            "fmask_pz",
+            "rest_0",
+            "rest_1",
+            "rest_2",
+            "strata_mask"
+          ],
+          "vertex_attributes": [
+            "N",
+            "uv"
+          ],
+          "primitive_attributes": [
+            "face_id",
+            "fracture_mask",
+            "fracture_site",
+            "material_id",
+            "module_id",
+            "name",
+            "piece_id",
+            "primary_exterior",
+            "primary_interior",
+            "rock_id",
+            "secondary_exterior",
+            "secondary_interior",
+            "secondary_parent",
+            "shop_materialpath",
+            "surface_type"
+          ],
+          "file": "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Cliff_LOD1.fbx",
+          "bytes": 335920,
+          "sha256": "a6933fbed5c43afc6e7b69e1b292961093ef7bb13d8557aa0ff246f89331803c"
+        },
+        "Collision": {
+          "point_count": 8,
+          "primitive_count": 6,
+          "bounds": [
+            [
+              -2.0,
+              0.0,
+              -1.0648695230484009
+            ],
+            [
+              6.0,
+              5.056002616882324,
+              1.0
+            ]
+          ],
+          "point_attributes": [
+            "P",
+            "fbx_rotation",
+            "fbx_scale",
+            "fbx_translation"
+          ],
+          "vertex_attributes": [
+            "N"
+          ],
+          "primitive_attributes": [
+            "name"
+          ],
+          "file": "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Cliff_Collision.fbx",
+          "bytes": 15472,
+          "sha256": "24058c8b3292e05913be05a888190107318e3656157ee888b804a8e44383feda"
+        }
+      }
+    }
+  ],
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:23:08+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\tools\\export_assets.py",
+    "--hip",
+    "hip/release/KTT_Procedural_Fractured_Cliff.hip",
+    "--mode",
+    "cliff",
+    "--out",
+    "output/fbx",
+    "--geometry-out",
+    "output/geometry",
+    "--report",
+    "output/reports/fbx-cliff.json"
+  ]
+}

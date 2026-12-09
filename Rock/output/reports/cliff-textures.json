@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "input_node": "/obj/exact_export_snapshot/snapshot",
+  "resolution": [
+    512,
+    512
+  ],
+  "triangles": 11944,
+  "covered_texels": 46145,
+  "uv_strict_overlap_texels": 0,
+  "padding_texels": 2,
+  "ao_samples_per_texel": 16,
+  "ao_distance_bounds_diagonal_fraction": 0.22,
+  "cop_publish": "COP2 File to Composite ROP, gamma 1, verified byte-equivalent PNGs",
+  "material_ids": {
+    "0": "exterior",
+    "255": "fracture"
+  },
+  "textures": {
+    "albedo": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\cliff\\albedo.png",
+      "encoding": "sRGB",
+      "min": 0.23580607771873474,
+      "max": 0.6391898393630981,
+      "bytes": 101314,
+      "sha256": "085ae825b423ec17bc4ca52f4109b49e888480f3a62db9ad66ee53583f36ddfe"
+    },
+    "roughness": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\cliff\\roughness.png",
+      "encoding": "linear",
+      "min": 0.6987543702125549,
+      "max": 0.9441251754760742,
+      "bytes": 26854,
+      "sha256": "d5a05a8438d9d2d9da42f5a06a9ec673f2c4890c8a367f34a7514e8659092229"
+    },
+    "ambient_occlusion": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\cliff\\ambient_occlusion.png",
+      "encoding": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "bytes": 23186,
+      "sha256": "a33501d5f49ec17909193c1c186d01f954c7f8d60107e48c72adc050b62dca35"
+    },
+    "crack_mask": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\cliff\\crack_mask.png",
+      "encoding": "linear",
+      "min": 0.0,
+      "max": 0.8908832669258118,
+      "bytes": 5656,
+      "sha256": "be8bb02e40149cd11d0c23038bfb53d47be433888b4266db8184aee92a52207a"
+    },
+    "fracture_mask": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\cliff\\fracture_mask.png",
+      "encoding": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "bytes": 12101,
+      "sha256": "7e47a77605ec3041f05163117e3185cc4127dd4b3c25f88d326eca8e27017644"
+    },
+    "material_id": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\cliff\\material_id.png",
+      "encoding": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "bytes": 12101,
+      "sha256": "7e47a77605ec3041f05163117e3185cc4127dd4b3c25f88d326eca8e27017644"
+    }
+  },
+  "uv_zero_area_numerical_slivers": 76,
+  "uv_sliver_total_3d_area": 1.3674057761647873e-06,
+  "uv_sliver_3d_area_threshold": 9.382684860913506e-07,
+  "seconds": 1.6851893999846652,
+  "input_file": "output\\geometry\\KTT_Cliff.bgeo.sc",
+  "input_sha256": "8fc99536a053608f31a5a4937327e222c7379468d5da3e3e36be367abeaae132",
+  "input_kind": "geometry_snapshot",
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:25:47+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\src\\cop\\bake_textures.py",
+    "--geometry",
+    ".\\output\\geometry\\KTT_Cliff.bgeo.sc",
+    "--out",
+    ".\\output\\textures\\cliff",
+    "--resolution",
+    "512",
+    "--report",
+    ".\\output\\reports\\cliff-textures.json"
+  ]
+}

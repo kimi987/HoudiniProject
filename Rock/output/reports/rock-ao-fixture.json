@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "ao_samples": 16,
+  "ao_distance_bounds_diagonal_fraction": 0.22,
+  "unobstructed": 1.0,
+  "overhead_blocker": 0.0,
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:25:45+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\src\\cop\\validate_ao.py",
+    "--report",
+    ".\\output\\reports\\rock-ao-fixture.json"
+  ]
+}

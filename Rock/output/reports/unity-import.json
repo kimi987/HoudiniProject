@@ -1,0 +1,197 @@
+{
+  "status": "PASS",
+  "unity_version": "2022.3.62f3",
+  "axis_mapping": "Unity = (FBX.X, FBX.Y, -FBX.Z)",
+  "cases": [
+    {
+      "name": "KTT_Cliff_LOD0",
+      "vertices": 9708,
+      "triangles": 11944,
+      "submeshes": 2,
+      "normals": true,
+      "uv0": true,
+      "colors": true,
+      "materialNames": [
+        "KTT_Exterior",
+        "KTT_Interior"
+      ],
+      "vertexChannels": [
+        "Position",
+        "Normal",
+        "Tangent",
+        "Color",
+        "TexCoord0"
+      ],
+      "min": {
+        "x": -2.0,
+        "y": 0.0,
+        "z": -1.0000001192092896
+      },
+      "max": {
+        "x": 6.0,
+        "y": 5.056002140045166,
+        "z": 1.0648695230484009
+      }
+    },
+    {
+      "name": "KTT_Cliff_LOD1",
+      "vertices": 5525,
+      "triangles": 6210,
+      "submeshes": 2,
+      "normals": true,
+      "uv0": true,
+      "colors": true,
+      "materialNames": [
+        "KTT_Exterior",
+        "KTT_Interior"
+      ],
+      "vertexChannels": [
+        "Position",
+        "Normal",
+        "Tangent",
+        "Color",
+        "TexCoord0"
+      ],
+      "min": {
+        "x": -2.0,
+        "y": 0.0,
+        "z": -1.0000004768371582
+      },
+      "max": {
+        "x": 6.0,
+        "y": 5.056002140045166,
+        "z": 1.0648694038391113
+      }
+    },
+    {
+      "name": "KTT_Cliff_Collision",
+      "vertices": 24,
+      "triangles": 12,
+      "submeshes": 1,
+      "normals": true,
+      "uv0": false,
+      "colors": false,
+      "materialNames": [
+        "Default-Material"
+      ],
+      "vertexChannels": [
+        "Position",
+        "Normal",
+        "Tangent"
+      ],
+      "min": {
+        "x": -2.0,
+        "y": 0.0,
+        "z": -1.0000001192092896
+      },
+      "max": {
+        "x": 6.0,
+        "y": 5.056002140045166,
+        "z": 1.0648695230484009
+      }
+    },
+    {
+      "name": "KTT_Rock_LOD0",
+      "vertices": 4754,
+      "triangles": 5972,
+      "submeshes": 2,
+      "normals": true,
+      "uv0": true,
+      "colors": true,
+      "materialNames": [
+        "KTT_Exterior",
+        "KTT_Interior"
+      ],
+      "vertexChannels": [
+        "Position",
+        "Normal",
+        "Tangent",
+        "Color",
+        "TexCoord0"
+      ],
+      "min": {
+        "x": -2.117671489715576,
+        "y": 0.0,
+        "z": -1.1204034090042114
+      },
+      "max": {
+        "x": 2.1737422943115234,
+        "y": 5.056002140045166,
+        "z": 1.165688395500183
+      }
+    },
+    {
+      "name": "KTT_Rock_LOD1",
+      "vertices": 2749,
+      "triangles": 3104,
+      "submeshes": 2,
+      "normals": true,
+      "uv0": true,
+      "colors": true,
+      "materialNames": [
+        "KTT_Exterior",
+        "KTT_Interior"
+      ],
+      "vertexChannels": [
+        "Position",
+        "Normal",
+        "Tangent",
+        "Color",
+        "TexCoord0"
+      ],
+      "min": {
+        "x": -2.117671489715576,
+        "y": -0.00011372566223144531,
+        "z": -1.1204034090042114
+      },
+      "max": {
+        "x": 2.1736512184143066,
+        "y": 5.056002616882324,
+        "z": 1.165688395500183
+      }
+    },
+    {
+      "name": "KTT_Rock_Collision",
+      "vertices": 24,
+      "triangles": 12,
+      "submeshes": 1,
+      "normals": true,
+      "uv0": false,
+      "colors": false,
+      "materialNames": [
+        "Default-Material"
+      ],
+      "vertexChannels": [
+        "Position",
+        "Normal",
+        "Tangent"
+      ],
+      "min": {
+        "x": -2.117671489715576,
+        "y": 0.0,
+        "z": -1.1204034090042114
+      },
+      "max": {
+        "x": 2.1737422943115234,
+        "y": 5.056002140045166,
+        "z": 1.165688395500183
+      }
+    }
+  ],
+  "exit_code": 0,
+  "source_hip_sha256": {
+    "D:\\Learn\\HoudiniProject\\Rock\\hip\\release\\KTT_Procedural_Fractured_Cliff.hip": "7c9c306e4b999f8ca1e2772f38406d6c45227391d45fa2f5c485b385c785f466"
+  },
+  "release_sha256": {
+    "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Cliff_LOD0.fbx": "37225fb04da0b0a2a83d89d902bf12dfe6f2a56e66710e16fb29185e53a08241",
+    "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Cliff_LOD1.fbx": "a6933fbed5c43afc6e7b69e1b292961093ef7bb13d8557aa0ff246f89331803c",
+    "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Cliff_Collision.fbx": "24058c8b3292e05913be05a888190107318e3656157ee888b804a8e44383feda",
+    "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Rock_LOD0.fbx": "9a8f0d48b88936fdcc49ad3f4fb3efcd56d3cda544b41b75983f7a7e05b681ad",
+    "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Rock_LOD1.fbx": "edb808d89a88e1b38e6105ed0e0e3df99c8e83288b919313bf0b622cc829cb22",
+    "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Rock_Collision.fbx": "ff7c6093c7041bb32cd2f2fee104da587eafb71d9ea07d463bb85b6c5f88d345"
+  },
+  "unity_log": "output\\work\\export\\unity-probe\\production-c8e5a97316564c83a4dc0c0e5249f95b\\unity-production.log",
+  "launcher_json": "output\\work\\export\\unity-probe\\production-c8e5a97316564c83a4dc0c0e5249f95b\\runner.json",
+  "expectations_json": "output\\work\\export\\unity-probe\\production-c8e5a97316564c83a4dc0c0e5249f95b\\unity-expected.json",
+  "diagnostics": null
+}

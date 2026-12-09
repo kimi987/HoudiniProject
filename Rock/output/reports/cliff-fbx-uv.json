@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "snapshot": "D:\\Learn\\HoudiniProject\\Rock\\output\\geometry\\KTT_Cliff.bgeo.sc",
+  "fbx": "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Cliff_LOD0.fbx",
+  "snapshot_sha256": "8fc99536a053608f31a5a4937327e222c7379468d5da3e3e36be367abeaae132",
+  "fbx_sha256": "37225fb04da0b0a2a83d89d902bf12dfe6f2a56e66710e16fb29185e53a08241",
+  "position_uv_quantization": 1e-05,
+  "snapshot_faces": 11944,
+  "fbx_faces": 11944,
+  "unmatched_snapshot_faces": 0,
+  "unmatched_fbx_faces": 0,
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:25:46+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\src\\cop\\validate_fbx_uv.py",
+    "--geometry",
+    ".\\output\\geometry\\KTT_Cliff.bgeo.sc",
+    "--fbx",
+    ".\\output\\fbx\\KTT_Cliff_LOD0.fbx",
+    "--report",
+    ".\\output\\reports\\cliff-fbx-uv.json"
+  ]
+}

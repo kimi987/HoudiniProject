@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "input_node": "/obj/exact_export_snapshot/snapshot",
+  "resolution": [
+    512,
+    512
+  ],
+  "triangles": 5972,
+  "covered_texels": 68961,
+  "uv_strict_overlap_texels": 0,
+  "padding_texels": 2,
+  "ao_samples_per_texel": 16,
+  "ao_distance_bounds_diagonal_fraction": 0.22,
+  "cop_publish": "COP2 File to Composite ROP, gamma 1, verified byte-equivalent PNGs",
+  "material_ids": {
+    "0": "exterior",
+    "255": "fracture"
+  },
+  "textures": {
+    "albedo": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\rock\\albedo.png",
+      "encoding": "sRGB",
+      "min": 0.21963346004486084,
+      "max": 0.6388279795646667,
+      "bytes": 101760,
+      "sha256": "4081f4b6133b21b7c4d02a5c02f6bbb56e3519da5ddd08ebdf4af99d0c94eceb"
+    },
+    "roughness": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\rock\\roughness.png",
+      "encoding": "linear",
+      "min": 0.6988020539283752,
+      "max": 0.9402487277984619,
+      "bytes": 25720,
+      "sha256": "5fd413a35509707f85bc9f6a7a9f9404c4f286135822a728cfbfafc44705d5a3"
+    },
+    "ambient_occlusion": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\rock\\ambient_occlusion.png",
+      "encoding": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "bytes": 32237,
+      "sha256": "eea1d7ed48d8eda334478a2eac9171bd39b441236dd5bd4e5673948699935a87"
+    },
+    "crack_mask": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\rock\\crack_mask.png",
+      "encoding": "linear",
+      "min": 0.0,
+      "max": 0.9402618408203125,
+      "bytes": 5124,
+      "sha256": "129020019a500ba84807ae27fccc75be3146d2549c1235d99bdfdf46ba47aa7a"
+    },
+    "fracture_mask": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\rock\\fracture_mask.png",
+      "encoding": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "bytes": 11262,
+      "sha256": "a80b0397b294492e183521da567c3cdecb9671ff417f89a533b3ab8e620c87c5"
+    },
+    "material_id": {
+      "path": "D:\\Learn\\HoudiniProject\\Rock\\output\\textures\\rock\\material_id.png",
+      "encoding": "linear",
+      "min": 0.0,
+      "max": 1.0,
+      "bytes": 11262,
+      "sha256": "a80b0397b294492e183521da567c3cdecb9671ff417f89a533b3ab8e620c87c5"
+    }
+  },
+  "uv_zero_area_numerical_slivers": 7,
+  "uv_sliver_total_3d_area": 7.156920389661536e-08,
+  "uv_sliver_3d_area_threshold": 4.920561251258648e-07,
+  "seconds": 1.1529021000023931,
+  "input_file": "output\\geometry\\KTT_Rock.bgeo.sc",
+  "input_sha256": "3e181e9ad96cb0377ee71346c2047c699522a1511af7e52e12d40bc4442371e4",
+  "input_kind": "geometry_snapshot",
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:24:10+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\src\\cop\\bake_textures.py",
+    "--geometry",
+    ".\\output\\geometry\\KTT_Rock.bgeo.sc",
+    "--out",
+    ".\\output\\textures\\rock",
+    "--resolution",
+    "512",
+    "--report",
+    ".\\output\\reports\\rock-textures.json"
+  ]
+}

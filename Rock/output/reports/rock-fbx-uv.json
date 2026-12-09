@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "snapshot": "D:\\Learn\\HoudiniProject\\Rock\\output\\geometry\\KTT_Rock.bgeo.sc",
+  "fbx": "D:\\Learn\\HoudiniProject\\Rock\\output\\fbx\\KTT_Rock_LOD0.fbx",
+  "snapshot_sha256": "3e181e9ad96cb0377ee71346c2047c699522a1511af7e52e12d40bc4442371e4",
+  "fbx_sha256": "9a8f0d48b88936fdcc49ad3f4fb3efcd56d3cda544b41b75983f7a7e05b681ad",
+  "position_uv_quantization": 1e-05,
+  "snapshot_faces": 5972,
+  "fbx_faces": 5972,
+  "unmatched_snapshot_faces": 0,
+  "unmatched_fbx_faces": 0,
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:24:09+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\src\\cop\\validate_fbx_uv.py",
+    "--geometry",
+    ".\\output\\geometry\\KTT_Rock.bgeo.sc",
+    "--fbx",
+    ".\\output\\fbx\\KTT_Rock_LOD0.fbx",
+    "--report",
+    ".\\output\\reports\\rock-fbx-uv.json"
+  ]
+}

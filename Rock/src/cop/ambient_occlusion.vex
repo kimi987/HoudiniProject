@@ -1,0 +1,22 @@
+// Each point is a texel center projected onto the triangulated rock surface.
+// Trace a finite-distance cosine-weighted hemisphere against the same mesh.
+vector n = normalize(v@N);
+vector axis = abs(n.z) < 0.8 ? set(0, 0, 1) : set(0, 1, 0);
+vector tangent = normalize(cross(axis, n));
+vector bitangent = cross(n, tangent);
+float diagonal = length(getbbox_size(1));
+vector origin = @P + n * (0.00004 * diagonal);
+int hit_count = 0;
+float rotation = rand(@P) * 6.283185307;
+int samples = KTT_AO_SAMPLES;
+for (int sample_index = 0; sample_index < samples; sample_index++)
+{
+    float u = (sample_index + 0.5) / samples;
+    float phi = sample_index * 2.39996323 + rotation;
+    vector direction = sqrt(1.0 - u) * n
+        + sqrt(u) * (cos(phi) * tangent + sin(phi) * bitangent);
+    vector hit_position, uvw;
+    int hit = intersect(1, origin, direction * (diagonal * KTT_AO_DISTANCE), hit_position, uvw);
+    hit_count += int(hit >= 0);
+}
+f@visibility = 1.0 - float(hit_count) / samples;
