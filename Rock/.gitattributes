@@ -1,7 +1,6 @@
-/checkpoints/**/*.json -filter diff merge text eol=lf
-/checkpoints/terrain.hip binary -filter
-/checkpoints/geometry.json -text
-/checkpoints/preview.png binary -filter
-/checkpoints/rock/*.hip binary -filter
-/checkpoints/rock/*.png binary -filter
-/checkpoints/rock/geometry.json -text
+/hip/**/*.hip binary -filter
+/hda/*.hda binary -filter
+/output/**/*.png binary -filter
+/output/**/*.fbx binary -filter
+/output/**/*.bgeo.sc binary -filter
+/output/**/*.json -filter diff merge text eol=lf

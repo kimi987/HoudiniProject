@@ -1,4 +1,6 @@
-/artifacts/
-/render/
 __pycache__/
-*.pyc
+*.py[cod]
+/output/work/
+/output/runs/
+*.hip~
+*.bak

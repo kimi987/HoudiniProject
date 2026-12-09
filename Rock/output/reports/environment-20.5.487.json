@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "houdini_version": [
+    20,
+    5,
+    487
+  ],
+  "hython": "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+  "python": "3.11.7 (main, Feb 22 2024, 17:21:30) [MSC v.1935 64 bit (AMD64)]",
+  "HFS": "C:/PROGRA~1/Side Effects Software/Houdini 20.5.487",
+  "license": "Commercial",
+  "headless": true,
+  "packages_disabled": true,
+  "box": {
+    "points": 8,
+    "primitives": 6,
+    "warnings": []
+  },
+  "hom": {
+    "SopNode.geometry": true,
+    "OpNode.createDigitalAsset": true,
+    "RopNode.render": true
+  },
+  "node_types": {
+    "Sop": {
+      "box": true,
+      "attribwrangle": true,
+      "voronoifracture": true,
+      "clip::2.0": true,
+      "normal": true,
+      "subnet": true,
+      "output": true,
+      "uvunwrap": true,
+      "uvflatten::3.0": true,
+      "convexhull": false,
+      "polyreduce::2.0": true,
+      "rop_fbx": true,
+      "vdbfrompolygons": true,
+      "convertvdb": true
+    },
+    "Driver": {
+      "karma": true,
+      "filmboxfbx": true
+    },
+    "Object": {
+      "cam": true,
+      "hlight::2.0": true,
+      "envlight": true,
+      "cop2net": true
+    },
+    "Cop2": {
+      "file": true,
+      "noise": true,
+      "rop_comp": true,
+      "constant": false
+    }
+  }
+}
