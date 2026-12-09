@@ -5,3 +5,4 @@
 - Phase 0 核验目标 hython、HOM、原生 Box cook，定义 Z-up 数据契约和独立模块所有权。
 - Phase 1 保存 Z-up 基础 Block、Agent 1 的独立验证、集成 HIP 和六视图。
 - Phase 2 保存 16 个独立闭合碎块的检查点和断裂诊断视图。
+- Phase 3 保存 20 个独立闭合碎块的检查点和断裂诊断视图。
