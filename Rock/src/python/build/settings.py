@@ -11,7 +11,7 @@ DEFAULTS = {
     "erosion_macro": 0.16, "erosion_medium": 0.045, "erosion_micro": 0.008, "edge_damage": 0.18,
     "corner_damage": 0.25, "crack_width": 0.08, "crack_depth": 0.10, "crack_branch": 0.65,
     "crack_direction": 0.26, "strata_strength": 0.12, "quality": 0, "preview_divisions": 8,
-    "final_divisions": 18, "seamless": 0, "output_mode": 0, "separation": 0.0,
+    "final_divisions": 18, "seamless": 0, "output_mode": 0, "separation": 0.13,
 }
 
 

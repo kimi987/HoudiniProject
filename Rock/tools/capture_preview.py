@@ -12,9 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.python.utilities.hom import VEX, cook, display, finish_report, load_hip, menu, publish, run_cli, wrangle
 
 VIEWS = {
-    "front": (0.0, -1.0, 0.0), "side": (1.0, 0.0, 0.0), "top": (0.0, 0.0, 1.0),
-    "perspective": (1.27, -2.5, 0.92), "wireframe": (1.27, -2.5, 0.92),
-    "close-up": (1.22, -2.6, 0.82),
+    "front": (0.0, 1.0, 0.0), "side": (1.0, 0.0, 0.0), "top": (0.0, 0.0, 1.0),
+    "perspective": (1.27, 2.5, 0.92), "wireframe": (1.27, 2.5, 0.92),
+    "close-up": (1.22, 2.6, 0.82),
 }
 
 
@@ -76,8 +76,8 @@ def create_scene(geometry, width: int, height: int, engine: str, samples: int, e
         matte.parm("rough").set(0.90)
         floor.parm("shop_materialpath").set(matte.path())
         for name, offset, color, energy in (
-            ("key", (-0.65, -1.1, 1.4), (1.0, 0.85, 0.69), 3.2),
-            ("fill", (1.3, -0.3, 0.75), (0.68, 0.83, 1.0), 2.1),
+            ("key", (-0.65, 1.1, 1.4), (1.0, 0.85, 0.69), 3.2),
+            ("fill", (1.3, 0.3, 0.75), (0.68, 0.83, 1.0), 2.1),
         ):
             light = objects.createNode("hlight::2.0", name, exact_type_name=True)
             menu(light, "light_type", "grid")
@@ -116,13 +116,20 @@ def main() -> None:
     parser.add_argument("--height", type=int, default=360)
     parser.add_argument("--samples", type=int, default=24)
     parser.add_argument("--explode", type=float, default=0.0, help="Diagnostic fragment separation in Houdini units")
+    parser.add_argument("--final", action="store_true", help="Cook Final quality in memory")
+    parser.add_argument("--modular", action="store_true", help="Render the modular output in memory")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     if min(args.width, args.height, args.samples) <= 0 or (args.engine == "karma" and "wireframe" in args.views):
         parser.error("Use positive dimensions/samples and OpenGL for wireframe")
     input_sha = hashlib.sha256(args.hip.read_bytes()).hexdigest()
     load_hip(args.hip)
-    geometry = cook(hou.node(args.node)).freeze()
+    node = hou.node(args.node)
+    if args.final:
+        node.parent().parm("quality").set(1)
+    if args.modular:
+        node.parent().parm("output_mode").set(1)
+    geometry = cook(node).freeze()
     camera, render, geometry = create_scene(geometry, args.width, args.height, args.engine, args.samples, args.explode)
     images = []
     for view in args.views:
@@ -139,7 +146,7 @@ def main() -> None:
     if hashlib.sha256(args.hip.read_bytes()).hexdigest() != input_sha:
         raise RuntimeError(f"Preview input HIP changed: {args.hip}")
     finish_report({"status": "PASS", "input": str(args.hip), "engine": args.engine, "input_sha256": input_sha,
-                   "diagnostic_explode": args.explode,
+                   "diagnostic_explode": args.explode, "final": args.final,
                    "resolution": [args.width, args.height], "images": images}, args.report)
 
 

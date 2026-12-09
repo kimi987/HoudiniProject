@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "input": "hip\\tests\\KTT_Single_Rock.hip",
+  "engine": "opengl",
+  "input_sha256": "c45b87ea55acffcb7c0a67b4f2e2d8f7652c0d5ca16d0e388cc9682137d0dd8f",
+  "diagnostic_explode": 0.0,
+  "final": false,
+  "resolution": [
+    480,
+    360
+  ],
+  "images": [
+    "output\\previews\\phase-06-retest\\front.png",
+    "output\\previews\\phase-06-retest\\side.png",
+    "output\\previews\\phase-06-retest\\top.png",
+    "output\\previews\\phase-06-retest\\perspective.png",
+    "output\\previews\\phase-06-retest\\wireframe.png",
+    "output\\previews\\phase-06-retest\\close-up.png"
+  ],
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:22:37+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\tools\\capture_preview.py",
+    "--hip",
+    "hip/tests/KTT_Single_Rock.hip",
+    "--out",
+    "output/previews/phase-06-retest",
+    "--report",
+    "output/reports/preview-06-retest.json"
+  ]
+}

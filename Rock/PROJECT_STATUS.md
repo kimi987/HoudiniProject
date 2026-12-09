@@ -18,8 +18,8 @@ Last updated: 2026-12-09
 | 3 Secondary Fracture | COMPLETED | [几何](output/reports/phase-03.json) · [HIP](hip/checkpoints/phase-03.hip) · [视图](output/reports/preview-03.json) | 20 个闭合碎块，原始外表面保持可追踪 |
 | 4 Erosion | COMPLETED | [几何](output/reports/phase-04-retest.json) · [HIP](hip/checkpoints/phase-04-retest.hip) · [视图](output/reports/preview-04-retest.json) | 选中三面有效，保护面位移为 0，立方体角点补测通过 |
 | 5 Cracks & Stratification | COMPLETED | [几何](output/reports/phase-05-retest.json) · [HIP](hip/checkpoints/phase-05-retest.hip) · [视图](output/reports/preview-05-retest.json) | 裂缝分支和岩层遮罩通过，闭片仍为 20 |
-| 6 Single Rock HDA | IN_PROGRESS |  | 独立重开与集成检查 |
-| 7 Modular Cliff | NOT_STARTED | | |
+| 6 Single Rock HDACOMPLETED [新实例回归](output/reports/phase-06-matrix.json) · [HIP](hip/tests/KTT_Single_Rock.hip) · [HDA](hda/KTT_Single_Rock.hda) · [技术视图](output/reports/preview-06-retest.json) 重新安装后可用参数和 cook 已验证 |
+| 7 Modular CliffIN_PROGRESS  拼接终检 |
 | 8 Production Pipeline | NOT_STARTED | | |
 | 9 Final QA & Release | NOT_STARTED | | |
 
@@ -27,13 +27,13 @@ Last updated: 2026-12-09
 | Agent | Owner | Status | Deliverables |
 |---|---|---|---|
 | Main | Architecture / Integration | IN_PROGRESS | 启动器、公共接口与集成测试 |
-| 1 | COMPLETED | [几何](output/reports/phase-01.json) · [HIP](hip/checkpoints/phase-01.hip) · [视图](output/reports/preview-01.json) | 三轴尺寸、六面遮罩、闭壳与 Preview/Final 实测 |
-| 2 | COMPLETED | [几何](output/reports/phase-02.json) · [HIP](hip/checkpoints/phase-02.hip) · [视图](output/reports/preview-02.json) | 16 个闭合碎块，原始外表面保持可追踪 |
-| 3 | COMPLETED | [几何](output/reports/phase-03.json) · [HIP](hip/checkpoints/phase-03.hip) · [视图](output/reports/preview-03.json) | 20 个闭合碎块，原始外表面保持可追踪 |
-| 4 | COMPLETED | [几何](output/reports/phase-04-retest.json) · [HIP](hip/checkpoints/phase-04-retest.hip) · [视图](output/reports/preview-04-retest.json) | 选中三面有效，保护面位移为 0，立方体角点补测通过 |
-| 5 | COMPLETED | [几何](output/reports/phase-05-retest.json) · [HIP](hip/checkpoints/phase-05-retest.hip) · [视图](output/reports/preview-05-retest.json) | 裂缝分支和岩层遮罩通过，闭片仍为 20 |
-| 6 | IN_PROGRESS |  | 独立重开与集成检查 |
-| 7 | Independent Review | NOT_STARTED | |
+| 1Base Geometry COMPLETED [独立测试](output/reports/base-agent.json) |
+| 2Fracture COMPLETED [独立测试](output/reports/fracture-agent.txt) |
+| 3Erosion / Cracks / Stratification COMPLETED [独立测试](output/reports/surface-agent.json) |
+| 4Modular Cliff TESTING 双模块接缝与角色轮廓 |
+| 5HDA / HOM / Build Pipeline IN_PROGRESS 独立 HDA 参数和 cook 已通过，继续发行验证 |
+| 6QA / Performance / Unity Export TESTING 最终 FBX 的 Unity 实际导入 |
+| 7Independent Review TESTING 联合回归和独立导入证据 |
 
 ## Blockers
 None recorded.

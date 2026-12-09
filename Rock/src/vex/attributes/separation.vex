@@ -1,10 +1,10 @@
 // Translate closed fragments rigidly in the horizontal plane. The Z base stays grounded.
 int faces[] = pointprims(0, @ptnum);
-if (len(faces) > 0)
+if (len(faces) > 0 && !chi("../output_mode"))
 {
     int ids[] = detail(0, "ktt_piece_ids");
     vector centers[] = detail(0, "ktt_piece_centers");
     vector center = centers[find(ids, prim(0, "piece_id", faces[0]))];
-    vector xz_offset = set(2.0 * center.x / ch("../size_x"), 2.0 * center.y / ch("../size_y"), 0.0);
-    @P += xz_offset * ch("../separation");
+    vector horizontal_offset = set(2.0 * center.x / ch("../size_x"), 2.0 * center.y / ch("../size_y"), 0.0);
+    @P += horizontal_offset * ch("../separation");
 }
