@@ -8,4 +8,4 @@ Block → Primary → Secondary → Erosion → Crack / Strata → Normals / UV 
 Both outputs → Houdini SOP HDA → previews / FBX / validation report / release
 ```
 
-Main 拥有公共坐标和属性契约、集成、发布和检查点。Base、Fracture、Surface 分开实现和实际 cook。Main 同时承担 HDA、模块和导出集成。QA 和独立审查在模块接口可用后执行。[公共契约](DATA_CONTRACT.md) · [阶段与代理状态](../PROJECT_STATUS.md)
+Main 拥有公共坐标和属性契约、HDA 集成、发布和检查点。三个实际工作代理并行开发 Base、Fracture、Surface，并随后分别承担 FBX/Unity、模块/独立审查、COP 等职责。模块源码分属各代理，发布二进制由 Main 单进程写入。QA 在隔离输出中复跑并核对发行哈希。[公共契约](DATA_CONTRACT.md) · [阶段与代理状态](../PROJECT_STATUS.md)

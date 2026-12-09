@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "input": "hip\\release\\KTT_Procedural_Fractured_Cliff.hip",
+  "engine": "karma",
+  "input_sha256": "7c9c306e4b999f8ca1e2772f38406d6c45227391d45fa2f5c485b385c785f466",
+  "diagnostic_explode": 0.0,
+  "final": true,
+  "resolution": [
+    900,
+    675
+  ],
+  "images": [
+    "output\\previews\\final-cliff\\perspective.png"
+  ],
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:23:47+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\tools\\capture_preview.py",
+    "--hip",
+    "hip/release/KTT_Procedural_Fractured_Cliff.hip",
+    "--final",
+    "--modular",
+    "--engine",
+    "karma",
+    "--views",
+    "perspective",
+    "--width",
+    "900",
+    "--height",
+    "675",
+    "--samples",
+    "48",
+    "--out",
+    "output/previews/final-cliff",
+    "--report",
+    "output/reports/final-cliff-preview.json"
+  ]
+}

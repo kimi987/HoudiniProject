@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "input": "hip\\release\\KTT_Procedural_Fractured_Cliff.hip",
+  "engine": "opengl",
+  "input_sha256": "7c9c306e4b999f8ca1e2772f38406d6c45227391d45fa2f5c485b385c785f466",
+  "diagnostic_explode": 0.0,
+  "final": true,
+  "resolution": [
+    480,
+    360
+  ],
+  "images": [
+    "output\\previews\\final-rock-technical\\front.png",
+    "output\\previews\\final-rock-technical\\side.png",
+    "output\\previews\\final-rock-technical\\top.png",
+    "output\\previews\\final-rock-technical\\perspective.png",
+    "output\\previews\\final-rock-technical\\wireframe.png",
+    "output\\previews\\final-rock-technical\\close-up.png"
+  ],
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:28:08+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\tools\\capture_preview.py",
+    "--hip",
+    "hip/release/KTT_Procedural_Fractured_Cliff.hip",
+    "--final",
+    "--engine",
+    "opengl",
+    "--out",
+    "output/previews/final-rock-technical",
+    "--report",
+    "output/reports/final-rock-technical.json"
+  ]
+}

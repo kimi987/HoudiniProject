@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "houdini": "20.5.487",
+  "unity": "2022.3.62f3",
+  "date_time": "2026-12-09T10:28:26+08:00",
+  "hip_sha256": "7c9c306e4b999f8ca1e2772f38406d6c45227391d45fa2f5c485b385c785f466",
+  "assets": {
+    "rock": {
+      "seed": 1234,
+      "atlas": [
+        512,
+        512
+      ],
+      "texture_count": 6,
+      "fbx_count": 3
+    },
+    "cliff": {
+      "seed": 1234,
+      "atlas": [
+        512,
+        512
+      ],
+      "texture_count": 6,
+      "fbx_count": 3
+    }
+  },
+  "visual_status": "NEEDS_ARTIST_REVIEW"
+}

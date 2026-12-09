@@ -38,6 +38,7 @@ def main() -> None:
     source.add_argument("--hda", type=Path)
     parser.add_argument("--stage", type=int, default=6)
     parser.add_argument("--quality-matrix", action="store_true")
+    parser.add_argument("--modular-matrix", action="store_true", help="Validate the modular output in Preview and Final")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     input_path = args.hip or args.hda
@@ -66,7 +67,22 @@ def main() -> None:
         alternative = sample(output, args.stage)
         if alternative["signature"] == final["signature"]:
             raise AssertionError("Seed did not alter the geometry")
+        asset.parm("seed").set(original_seed)
         report.update(preview=preview, final=final, parameter_change=alternative)
+    if args.modular_matrix:
+        from src.python.modular.validate import validate_seam
+
+        asset.parm("output_mode").set(1)
+        widths = asset.parm("size_x").eval()
+        modular = {}
+        for quality, label in ((0, "preview"), (1, "final")):
+            asset.parm("quality").set(quality)
+            geometry = sample(output, 7)
+            seam = validate_seam(cook(output), widths)
+            if seam["status"] != "PASS":
+                raise AssertionError(f"{label} modular seam failed: {seam}")
+            modular[label] = {"geometry": geometry, "seam": seam}
+        report["modular"] = modular
     if hashlib.sha256(input_path.read_bytes()).hexdigest() != before:
         raise AssertionError("Validation input changed")
     finish_report(report, args.report)

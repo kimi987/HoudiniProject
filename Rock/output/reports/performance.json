@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "input": "hip\\release\\KTT_Procedural_Fractured_Cliff.hip",
+  "samples": [
+    {
+      "output_mode": 0,
+      "quality": 0,
+      "seconds": 0.3247108000796288,
+      "points": 996,
+      "polygons": 727,
+      "working_set_bytes": 455962624,
+      "peak_working_set_bytes": 455966720
+    },
+    {
+      "output_mode": 0,
+      "quality": 1,
+      "seconds": 0.07587930001318455,
+      "points": 3026,
+      "polygons": 2522,
+      "working_set_bytes": 554553344,
+      "peak_working_set_bytes": 554557440
+    },
+    {
+      "output_mode": 1,
+      "quality": 0,
+      "seconds": 0.04954390006605536,
+      "points": 1992,
+      "polygons": 1454,
+      "working_set_bytes": 555474944,
+      "peak_working_set_bytes": 555479040
+    },
+    {
+      "output_mode": 1,
+      "quality": 1,
+      "seconds": 0.06524249992799014,
+      "points": 6052,
+      "polygons": 5044,
+      "working_set_bytes": 568545280,
+      "peak_working_set_bytes": 568549376
+    }
+  ],
+  "memory_scope": "entire hython process; cumulative peak; sequential mode switches",
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:23:08+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\tools\\measure_performance.py",
+    "--hip",
+    "hip/release/KTT_Procedural_Fractured_Cliff.hip",
+    "--report",
+    "output/reports/performance.json"
+  ]
+}
