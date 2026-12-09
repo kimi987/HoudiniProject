@@ -1,0 +1,10 @@
+// Newly cut faces have no source plane. Primary interior fragments retain
+// face_id=-1 even when the second Voronoi marks them as its own exterior.
+if (@group_secondary_interior)
+    i@face_id = -1;
+
+i@surface_type = int(i@face_id < 0);
+f@fracture_mask = float(i@surface_type);
+i@piece_id = chi("../fracture_count") + i@fracture_site;
+s@name = sprintf("piece_%d", i@piece_id);
+i@rock_id = 0;

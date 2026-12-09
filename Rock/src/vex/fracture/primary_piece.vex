@@ -1,0 +1,10 @@
+// Voronoi copies the original primitive face_id on the exterior. Its new
+// interior faces may inherit an arbitrary default value, so use the cut group.
+if (@group_primary_interior)
+    i@face_id = -1;
+
+i@surface_type = int(i@face_id < 0);
+f@fracture_mask = float(i@surface_type);
+i@piece_id = i@fracture_site;
+s@name = sprintf("piece_%d", i@piece_id);
+i@rock_id = 0;

@@ -9,7 +9,7 @@ import hou
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.python.utilities.hom import cook, display, finish_report, load_hip, menu, publish, run_cli
+from src.python.utilities.hom import VEX, cook, display, finish_report, load_hip, menu, publish, run_cli, wrangle
 
 VIEWS = {
     "front": (0.0, -1.0, 0.0), "side": (1.0, 0.0, 0.0), "top": (0.0, 0.0, 1.0),
@@ -27,12 +27,20 @@ def aim(node, eye, center, up) -> tuple:
     return right, vertical
 
 
-def create_scene(geometry, width: int, height: int, engine: str, samples: int):
+def create_scene(geometry, width: int, height: int, engine: str, samples: int, explode: float):
     hou.hipFile.clear(suppress_save_prompt=True)
     objects = hou.node("/obj")
     model = objects.createNode("geo", "cliff_preview", run_init_scripts=False)
     mesh = model.createNode("stash", "geometric_checkpoint", exact_type_name=True)
     mesh.parm("stash").set(geometry)
+    if explode:
+        dimensions = geometry.boundingBox().sizevec()
+        for name, value in (("size_x", dimensions[0]), ("size_y", dimensions[1]), ("separation", explode)):
+            model.addSpareParmTuple(hou.FloatParmTemplate(name, name, 1, (value,)))
+        model.addSpareParmTuple(hou.ToggleParmTemplate("output_mode", "Output Mode", default_value=False))
+        centers = wrangle(model, mesh, "piece_centers", VEX / "attributes" / "piece_centers.vex", "detail")
+        mesh = wrangle(model, centers, "diagnostic_separation", VEX / "attributes" / "separation.vex", "point")
+        geometry = cook(mesh).freeze()
     display(mesh)
     material = hou.node("/mat").createNode("principledshader::2.0", "rock", exact_type_name=True)
     use_color = geometry.findPointAttrib("Cd") is not None
@@ -80,7 +88,7 @@ def create_scene(geometry, width: int, height: int, engine: str, samples: int):
         ambient = objects.createNode("envlight", "dome", exact_type_name=True)
         ambient.parm("light_intensity").set(0.25)
         render.parm("candobjects").set(f"{model.path()} {floor.path()}")
-    return camera, render
+    return camera, render, geometry
 
 
 def frame_camera(camera, geometry, view: str, aspect: float):
@@ -107,6 +115,7 @@ def main() -> None:
     parser.add_argument("--width", type=int, default=480)
     parser.add_argument("--height", type=int, default=360)
     parser.add_argument("--samples", type=int, default=24)
+    parser.add_argument("--explode", type=float, default=0.0, help="Diagnostic fragment separation in Houdini units")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     if min(args.width, args.height, args.samples) <= 0 or (args.engine == "karma" and "wireframe" in args.views):
@@ -114,7 +123,7 @@ def main() -> None:
     input_sha = hashlib.sha256(args.hip.read_bytes()).hexdigest()
     load_hip(args.hip)
     geometry = cook(hou.node(args.node)).freeze()
-    camera, render = create_scene(geometry, args.width, args.height, args.engine, args.samples)
+    camera, render, geometry = create_scene(geometry, args.width, args.height, args.engine, args.samples, args.explode)
     images = []
     for view in args.views:
         frame_camera(camera, geometry, view, args.width / args.height)
@@ -130,6 +139,7 @@ def main() -> None:
     if hashlib.sha256(args.hip.read_bytes()).hexdigest() != input_sha:
         raise RuntimeError(f"Preview input HIP changed: {args.hip}")
     finish_report({"status": "PASS", "input": str(args.hip), "engine": args.engine, "input_sha256": input_sha,
+                   "diagnostic_explode": args.explode,
                    "resolution": [args.width, args.height], "images": images}, args.report)
 
 

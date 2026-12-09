@@ -1,0 +1,16 @@
+// Voronoi changes connectivity without moving surviving surfaces. Rebuild
+// binary block-space masks from the source bounds and the resulting position.
+vector lo = getbbox_min(1);
+vector hi = getbbox_max(1);
+vector tolerance = (hi - lo) * 1e-6;
+v@rest = @P;
+f@fmask_px = float(abs(@P.x - hi.x) <= tolerance.x);
+f@fmask_nx = float(abs(@P.x - lo.x) <= tolerance.x);
+f@fmask_py = float(abs(@P.y - hi.y) <= tolerance.y);
+f@fmask_ny = float(abs(@P.y - lo.y) <= tolerance.y);
+f@fmask_pz = float(abs(@P.z - hi.z) <= tolerance.z);
+f@fmask_nz = float(abs(@P.z - lo.z) <= tolerance.z);
+float memberships = f@fmask_px + f@fmask_nx + f@fmask_py + f@fmask_ny + f@fmask_pz + f@fmask_nz;
+f@edge_mask = float(memberships >= 2.0);
+f@corner_mask = float(memberships == 3.0);
+f@boundary_mask = max(f@fmask_px, f@fmask_nx);

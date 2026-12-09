@@ -1,0 +1,2 @@
+int selected_site = detail(1, "secondary_site", 0);
+@group_secondary_parent = i@piece_id == selected_site;

@@ -1,0 +1,44 @@
+// Input 1 is the exact analytic source block. Each pair shares its center,
+// and the z tiers lie closer together toward the top of the cliff.
+float sample_unit(int seed; int index; int stream)
+{
+    int channel_key = random_ihash(16 * index + stream);
+    return float(random_ihash(seed ^ channel_key) & 0xffffff) * (1.0 / 16777216.0);
+}
+
+int seed = chi("../seed");
+int count = chi("../fracture_count");
+float jitter = ch("../fracture_jitter");
+int pairs = (count + 1) / 2;
+vector lo = getbbox_min(1);
+vector size = getbbox_size(1);
+float phase_x = sample_unit(seed, 0, 0);
+float phase_y = sample_unit(seed, 0, 1);
+int selected = 0;
+float selected_score = 3.0;
+
+for (int index = 0; index < count; ++index)
+{
+    int pair = index / 2;
+    float tier = (pair + 0.5) / pairs;
+    vector center = set(
+        lerp(0.19, 0.81, frac(phase_x + pair * 0.618033989)),
+        lerp(0.21, 0.79, frac(phase_y + pair * 0.414213562)),
+        lerp(0.18, 0.84, 1.0 - pow(1.0 - tier, 1.24))
+    );
+    float angle = 6.283185307 * sample_unit(seed, pair, 2);
+    vector pair_offset = set(cos(angle) * 0.15, sin(angle) * 0.18, 0.09);
+    float side = index % 2 ? 1.0 : -1.0;
+    vector position = center + side * (0.32 + 0.68 * jitter) * pair_offset;
+    addpoint(0, lo + size * position);
+
+    vector target = set(0.56, 0.48, 0.66);
+    float score = distance2(position, target);
+    if (score < selected_score)
+    {
+        selected_score = score;
+        selected = index;
+    }
+}
+
+i@secondary_site = selected;

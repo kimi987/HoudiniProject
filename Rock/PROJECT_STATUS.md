@@ -14,8 +14,8 @@ Last updated: 2026-12-09
 |---|---|---|---|
 | 0 Environment & Architecture | COMPLETED | [环境报告](docs/ENVIRONMENT_REPORT.md) · [数据契约](docs/DATA_CONTRACT.md) | 20.5.487 实际 cook |
 | 1 Base Geometry | COMPLETED | [几何](output/reports/phase-01.json) · [HIP](hip/checkpoints/phase-01.hip) · [视图](output/reports/preview-01.json) | 三轴尺寸、六面遮罩、闭壳与 Preview/Final 实测 |
-| 2 Primary Fracture | IN_PROGRESS |  | 集成主断裂和检查内部面 |
-| 3 Secondary Fracture | NOT_STARTED | | |
+| 2 Primary Fracture | COMPLETED | [几何](output/reports/phase-02.json) · [HIP](hip/checkpoints/phase-02.hip) · [视图](output/reports/preview-02.json) | 16 个闭合碎块，原始外表面保持可追踪 |
+| 3 Secondary Fracture | IN_PROGRESS |  | 实际 cook 与回归 |
 | 4 Erosion | NOT_STARTED | | |
 | 5 Cracks & Stratification | NOT_STARTED | | |
 | 6 Single Rock HDA | NOT_STARTED | | |
@@ -28,8 +28,8 @@ Last updated: 2026-12-09
 |---|---|---|---|
 | Main | Architecture / Integration | IN_PROGRESS | 启动器、公共接口与集成测试 |
 | 1 | COMPLETED | [几何](output/reports/phase-01.json) · [HIP](hip/checkpoints/phase-01.hip) · [视图](output/reports/preview-01.json) | 三轴尺寸、六面遮罩、闭壳与 Preview/Final 实测 |
-| 2 | IN_PROGRESS |  | 集成主断裂和检查内部面 |
-| 3 | Erosion / Cracks | IN_PROGRESS | 定向侵蚀、裂缝与层理 |
+| 2 | COMPLETED | [几何](output/reports/phase-02.json) · [HIP](hip/checkpoints/phase-02.hip) · [视图](output/reports/preview-02.json) | 16 个闭合碎块，原始外表面保持可追踪 |
+| 3 | IN_PROGRESS |  | 实际 cook 与回归 |
 | 4 | Modular Cliff | NOT_STARTED | |
 | 5 | HDA / HOM | NOT_STARTED | |
 | 6 | QA / Export | NOT_STARTED | |

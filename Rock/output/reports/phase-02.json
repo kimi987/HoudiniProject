@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "stage": 2,
+  "name": "primary",
+  "parameters": {
+    "size_x": 4,
+    "size_y": 2,
+    "size_z": 5,
+    "seed": 1234,
+    "quality": 0,
+    "separation": 0.0,
+    "output_mode": 0
+  },
+  "hip": "hip\\checkpoints\\phase-02.hip",
+  "node": "/obj/cliff/asset/OUT",
+  "cook_seconds": 0.1561877999920398,
+  "geometry": {
+    "points": 946,
+    "primitives": 694,
+    "vertices": 3216,
+    "bounds": [
+      [
+        -2.0,
+        -1.0,
+        0.0
+      ],
+      [
+        2.0,
+        1.0,
+        5.0
+      ]
+    ],
+    "piece_count": 16,
+    "piece_volumes": {
+      "0": 2.941936022942485,
+      "1": 2.9040698829787015,
+      "2": 3.6270635080147895,
+      "3": 1.827571795715634,
+      "4": 6.188778603928473,
+      "5": 1.2706308580184815,
+      "6": 1.2194416695003099,
+      "7": 3.371527914007784,
+      "8": 1.3716119807511344,
+      "9": 1.2992405744860704,
+      "10": 2.19651978572248,
+      "11": 2.0301007600355563,
+      "12": 2.6143167011318145,
+      "13": 3.6623040546125716,
+      "14": 0.8168448945790541,
+      "15": 2.6580401050473856
+    },
+    "surface_counts": {
+      "0": 580,
+      "1": 114
+    },
+    "face_counts": {
+      "0": 93,
+      "2": 117,
+      "5": 84,
+      "-1": 114,
+      "3": 118,
+      "1": 86,
+      "4": 82
+    },
+    "masks": {
+      "fmask_px": [
+        0.0,
+        1.0
+      ],
+      "fmask_nx": [
+        0.0,
+        1.0
+      ],
+      "fmask_py": [
+        0.0,
+        1.0
+      ],
+      "fmask_ny": [
+        0.0,
+        1.0
+      ],
+      "fmask_pz": [
+        0.0,
+        1.0
+      ],
+      "fmask_nz": [
+        0.0,
+        1.0
+      ],
+      "edge_mask": [
+        0.0,
+        1.0
+      ],
+      "corner_mask": [
+        0.0,
+        1.0
+      ],
+      "boundary_mask": [
+        0.0,
+        1.0
+      ]
+    },
+    "vertex_normals": true,
+    "vertex_uv": true
+  },
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:03:58+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\tools\\build_test_hip.py",
+    "--stage",
+    "2",
+    "--hip",
+    "hip/checkpoints/phase-02.hip",
+    "--report",
+    "output/reports/phase-02.json"
+  ]
+}
