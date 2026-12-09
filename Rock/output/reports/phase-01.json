@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "stage": 1,
+  "name": "base",
+  "parameters": {
+    "size_x": 4,
+    "size_y": 2,
+    "size_z": 5,
+    "seed": 1234,
+    "quality": 0,
+    "separation": 0.0,
+    "output_mode": 0
+  },
+  "hip": "hip\\checkpoints\\phase-01.hip",
+  "node": "/obj/cliff/asset/OUT",
+  "cook_seconds": 0.08907300001010299,
+  "geometry": {
+    "points": 386,
+    "primitives": 384,
+    "vertices": 1536,
+    "bounds": [
+      [
+        -2.0,
+        -1.0,
+        0.0
+      ],
+      [
+        2.0,
+        1.0,
+        5.0
+      ]
+    ],
+    "piece_count": 1,
+    "piece_volumes": {
+      "0": 39.99999999999971
+    },
+    "surface_counts": {
+      "0": 384
+    },
+    "face_counts": {
+      "0": 64,
+      "1": 64,
+      "2": 64,
+      "3": 64,
+      "4": 64,
+      "5": 64
+    },
+    "masks": {
+      "fmask_px": [
+        0.0,
+        1.0
+      ],
+      "fmask_nx": [
+        0.0,
+        1.0
+      ],
+      "fmask_py": [
+        0.0,
+        1.0
+      ],
+      "fmask_ny": [
+        0.0,
+        1.0
+      ],
+      "fmask_pz": [
+        0.0,
+        1.0
+      ],
+      "fmask_nz": [
+        0.0,
+        1.0
+      ],
+      "edge_mask": [
+        0.0,
+        1.0
+      ],
+      "corner_mask": [
+        0.0,
+        1.0
+      ],
+      "boundary_mask": [
+        0.0,
+        1.0
+      ]
+    },
+    "vertex_normals": false,
+    "vertex_uv": true
+  },
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:03:54+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\tools\\build_test_hip.py",
+    "--stage",
+    "1",
+    "--hip",
+    "hip/checkpoints/phase-01.hip",
+    "--report",
+    "output/reports/phase-01.json"
+  ]
+}

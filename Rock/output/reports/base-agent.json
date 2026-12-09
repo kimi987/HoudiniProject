@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "houdini": "20.5.487",
+  "executable": "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+  "command": [
+    "C:\\Program Files\\Side Effects Software\\Houdini 20.5.487\\bin\\hython.exe",
+    "D:\\Learn\\HoudiniProject\\Rock\\output\\work\\base\\validate_base.py"
+  ],
+  "mode": "headless",
+  "preview": {
+    "points": 386,
+    "primitives": 384,
+    "vertices": 1536,
+    "edges": 768,
+    "bounds": [
+      [
+        -2.0,
+        -1.0,
+        0.0
+      ],
+      [
+        2.0,
+        1.0,
+        5.0
+      ]
+    ],
+    "faces": {
+      "0": 64,
+      "1": 64,
+      "2": 64,
+      "3": 64,
+      "4": 64,
+      "5": 64
+    },
+    "point_classes": {
+      "3": 8,
+      "2": 84,
+      "1": 294
+    },
+    "seam_points": 162,
+    "max_normal_component_error": 0.0,
+    "cook_ms": 93.7811000039801
+  },
+  "hip": "D:\\Learn\\HoudiniProject\\Rock\\output\\work\\base\\validation-k424uu_5\\base.hip",
+  "reopened_preview": {
+    "points": 386,
+    "primitives": 384,
+    "vertices": 1536,
+    "edges": 768,
+    "bounds": [
+      [
+        -2.0,
+        -1.0,
+        0.0
+      ],
+      [
+        2.0,
+        1.0,
+        5.0
+      ]
+    ],
+    "faces": {
+      "0": 64,
+      "1": 64,
+      "2": 64,
+      "3": 64,
+      "4": 64,
+      "5": 64
+    },
+    "point_classes": {
+      "3": 8,
+      "2": 84,
+      "1": 294
+    },
+    "seam_points": 162,
+    "max_normal_component_error": 0.0,
+    "cook_ms": 3.307900042273104
+  },
+  "final": {
+    "points": 1946,
+    "primitives": 1944,
+    "vertices": 7776,
+    "edges": 3888,
+    "bounds": [
+      [
+        -2.0,
+        -1.0,
+        0.0
+      ],
+      [
+        2.0,
+        1.0,
+        5.0
+      ]
+    ],
+    "faces": {
+      "0": 324,
+      "1": 324,
+      "2": 324,
+      "3": 324,
+      "4": 324,
+      "5": 324
+    },
+    "point_classes": {
+      "3": 8,
+      "2": 204,
+      "1": 1734
+    },
+    "seam_points": 722,
+    "max_normal_component_error": 5.960464477539063e-08,
+    "cook_ms": 27.518899994902313
+  },
+  "single_cell": {
+    "points": 8,
+    "primitives": 6,
+    "vertices": 24,
+    "edges": 12,
+    "bounds": [
+      [
+        -2.75,
+        -0.875,
+        0.0
+      ],
+      [
+        2.75,
+        0.875,
+        3.25
+      ]
+    ],
+    "faces": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "point_classes": {
+      "3": 8
+    },
+    "seam_points": 8,
+    "max_normal_component_error": 0.0,
+    "cook_ms": 0.40470005478709936
+  }
+}

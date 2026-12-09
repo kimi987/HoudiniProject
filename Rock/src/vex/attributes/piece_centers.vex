@@ -1,0 +1,18 @@
+int ids[] = uniquevals(0, "prim", "piece_id");
+vector sums[];
+int counts[];
+resize(sums, len(ids));
+resize(counts, len(ids));
+for (int point_id = 0; point_id < npoints(0); ++point_id)
+{
+    int faces[] = pointprims(0, point_id);
+    if (len(faces) == 0)
+        continue;
+    int index = find(ids, prim(0, "piece_id", faces[0]));
+    sums[index] += point(0, "rest", point_id);
+    counts[index] += 1;
+}
+foreach (int index; vector sum; sums)
+    sums[index] = sum / counts[index];
+i[]@ktt_piece_ids = ids;
+v[]@ktt_piece_centers = sums;

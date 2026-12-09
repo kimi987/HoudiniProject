@@ -14,7 +14,8 @@ def require(condition, message):
 
 
 def check_geometry(geometry, stage: int, *, require_uv: bool = True) -> dict:
-    counts = {f"{kind}s": geometry.intrinsicValue(f"{kind}count") for kind in ("point", "primitive", "vertex")}
+    counts = {label: geometry.intrinsicValue(f"{kind}count")
+              for label, kind in (("points", "point"), ("primitives", "primitive"), ("vertices", "vertex"))}
     require(all(counts.values()), f"Empty geometry: {counts}")
     p = geometry.pointFloatAttribValues("P")
     require(all(math.isfinite(value) for value in p), "Position contains NaN/Inf")
