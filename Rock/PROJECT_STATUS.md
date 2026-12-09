@@ -18,22 +18,22 @@ Last updated: 2026-12-09
 | 3 Secondary Fracture | COMPLETED | [几何](output/reports/phase-03.json) · [HIP](hip/checkpoints/phase-03.hip) · [视图](output/reports/preview-03.json) | 20 个闭合碎块，原始外表面保持可追踪 |
 | 4 Erosion | COMPLETED | [几何](output/reports/phase-04-retest.json) · [HIP](hip/checkpoints/phase-04-retest.hip) · [视图](output/reports/preview-04-retest.json) | 选中三面有效，保护面位移为 0，立方体角点补测通过 |
 | 5 Cracks & Stratification | COMPLETED | [几何](output/reports/phase-05-retest.json) · [HIP](hip/checkpoints/phase-05-retest.hip) · [视图](output/reports/preview-05-retest.json) | 裂缝分支和岩层遮罩通过，闭片仍为 20 |
-| 6 Single Rock HDACOMPLETED [新实例回归](output/reports/phase-06-matrix.json) · [HIP](hip/tests/KTT_Single_Rock.hip) · [HDA](hda/KTT_Single_Rock.hda) · [技术视图](output/reports/preview-06-retest.json) 重新安装后可用参数和 cook 已验证 |
-| 7 Modular CliffIN_PROGRESS  拼接终检 |
-| 8 Production Pipeline | NOT_STARTED | | |
+| 6 Single Rock HDA | COMPLETED | [新实例回归](output/reports/phase-06-matrix.json) · [HIP](hip/tests/KTT_Single_Rock.hip) · [HDA](hda/KTT_Single_Rock.hda) · [技术视图](output/reports/preview-06-retest.json) | 重新安装后可用参数和 cook 已验证 |
+| 7 Modular Cliff | COMPLETED | [HIP](hip/checkpoints/phase-07-retest.hip) · [视图](output/reports/preview-07-retest.json) · [独立角色与接缝回归](output/reports/modular-agent.txt) | 默认双模块接缝采样和边完全重合；法线与漏光进入人工审查 |
+| 8 Production Pipeline | IN_PROGRESS |  | 发行 FBX、纹理和 Unity 验证 |
 | 9 Final QA & Release | NOT_STARTED | | |
 
 ## Agent Status
 | Agent | Owner | Status | Deliverables |
 |---|---|---|---|
 | Main | Architecture / Integration | IN_PROGRESS | 启动器、公共接口与集成测试 |
-| 1Base Geometry COMPLETED [独立测试](output/reports/base-agent.json) |
-| 2Fracture COMPLETED [独立测试](output/reports/fracture-agent.txt) |
-| 3Erosion / Cracks / Stratification COMPLETED [独立测试](output/reports/surface-agent.json) |
-| 4Modular Cliff TESTING 双模块接缝与角色轮廓 |
-| 5HDA / HOM / Build Pipeline IN_PROGRESS 独立 HDA 参数和 cook 已通过，继续发行验证 |
-| 6QA / Performance / Unity Export TESTING 最终 FBX 的 Unity 实际导入 |
-| 7Independent Review TESTING 联合回归和独立导入证据 |
+| 1 | Base Geometry | COMPLETED | [独立测试](output/reports/base-agent.json) |
+| 2 | Fracture | COMPLETED | [独立测试](output/reports/fracture-agent.txt) |
+| 3 | Erosion / Cracks / Stratification | COMPLETED | [独立测试](output/reports/surface-agent.json) |
+| 4 | Modular Cliff | COMPLETED | [6 类角色与双模块](output/reports/modular-agent.txt) |
+| 5 | HDA / HOM / Build Pipeline | IN_PROGRESS | 独立 HDA 参数和 cook 已通过，继续发行验证 |
+| 6 | QA / Performance / Unity Export | TESTING | 最终 FBX 的 Unity 实际导入 |
+| 7 | Independent Review | TESTING | 联合回归和独立导入证据 |
 
 ## Blockers
 None recorded.

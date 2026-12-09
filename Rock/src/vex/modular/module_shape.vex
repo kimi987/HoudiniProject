@@ -1,0 +1,30 @@
+// The shared interface is the original PX face on both copies. Snap its
+// labeled points to the analytic interface before the rigid reflection.
+float width = chf("../size_x");
+#if KTT_VARIANT == 0
+    if (f@fmask_px > 0.5)
+        @P.x = 0.5 * width;
+    #if KTT_MIRROR_X
+        @P.x = width - @P.x;
+    #endif
+#elif KTT_VARIANT == 1
+    // Bend the centerline to a quarter circle while keeping each section upright.
+    vector lo = getbbox_min(0);
+    vector hi = getbbox_max(0);
+    float radius = 0.636619772 * width + max(abs(lo.y), abs(hi.y));
+    float theta = 1.570796327 * (@P.x / width + 0.5);
+    float offset = radius - @P.y;
+    @P.x = offset * sin(theta);
+    @P.y = radius - offset * cos(theta);
+#elif KTT_VARIANT == 2
+    // Transition narrows at the local negative-X end and keeps the footprint grounded.
+    float fraction = fit(@P.x, -0.5 * width, 0.5 * width, 0.0, 1.0);
+    @P.y *= lerp(0.65, 1.0, fraction);
+    @P.z *= lerp(0.72, 1.0, fraction);
+#elif KTT_VARIANT == 3
+    @P *= set(1.0, 0.92, 0.28);
+#elif KTT_VARIANT == 4
+    @P *= set(1.0, 1.18, 0.40);
+#elif KTT_VARIANT == 5
+    @P *= set(0.45, 0.68, 0.68);
+#endif

@@ -1,0 +1,8 @@
+// Keep face IDs, masks, and rest in the original block frame. The generator
+// allocates primary IDs below fracture_count and secondary IDs above them.
+int slot_count = chi("../fracture_count") + chi("../secondary_count");
+i@module_id = KTT_MODULE_ID;
+i@rock_id = KTT_MODULE_ID;
+i@piece_id += KTT_MODULE_ID * slot_count;
+s@name = sprintf("module_%d_piece_%d", i@module_id, i@piece_id);
+s@module_role = KTT_MODULE_ROLE;

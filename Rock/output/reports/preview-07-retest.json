@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "input": "hip\\checkpoints\\phase-07-retest.hip",
+  "engine": "opengl",
+  "input_sha256": "03a1518e863311a140ab48e5b1232eddd296c61d4f82b94738a5974dc63fb5a2",
+  "diagnostic_explode": 0.0,
+  "final": false,
+  "resolution": [
+    360,
+    270
+  ],
+  "images": [
+    "output\\previews\\phase-07-retest\\front.png",
+    "output\\previews\\phase-07-retest\\side.png",
+    "output\\previews\\phase-07-retest\\top.png",
+    "output\\previews\\phase-07-retest\\perspective.png",
+    "output\\previews\\phase-07-retest\\wireframe.png",
+    "output\\previews\\phase-07-retest\\close-up.png"
+  ],
+  "houdini": "20.5.487",
+  "date_time": "2026-12-09T10:19:20+08:00",
+  "command": [
+    "D:\\Learn\\HoudiniProject\\Rock\\tools\\capture_preview.py",
+    "--hip",
+    "hip/checkpoints/phase-07-retest.hip",
+    "--out",
+    "output/previews/phase-07-retest",
+    "--width",
+    "360",
+    "--height",
+    "270",
+    "--report",
+    "output/reports/preview-07-retest.json"
+  ]
+}
